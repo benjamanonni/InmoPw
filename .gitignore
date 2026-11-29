@@ -1,0 +1,32 @@
+# Dependencias y compilados
+node_modules/
+dist/
+
+# Variables de entorno locales (la plantilla se conserva)
+.env
+.env.*
+!.env.example
+
+# SQLite y archivos auxiliares
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*-wal
+*-shm
+*-journal
+
+# Logs y archivos temporales
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
