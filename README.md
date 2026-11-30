@@ -57,12 +57,7 @@ inmoPW/
 ├── .gitignore
 ├── .nvmrc
 ├── README.md
-└── INFORME-US01.md
 ```
-
-Las 17 carpetas terminales vacías tienen un `.gitkeep` para que Git las conserve.
-
-El [informe de US01](INFORME-US01.md) detalla las versiones instaladas, verificaciones, incidencias y pendientes. Incluye cómo usar la distribución portátil de Node 24 preparada en este equipo, cuyo Node global permanece en la versión 26.
 
 ## Instalación
 
@@ -118,23 +113,7 @@ La carga de dotenv, la validación de estas variables y la resolución efectiva 
 `type: module` y NodeNext preparan el uso de `import`/`export`. `esModuleInterop` facilita importar dependencias CommonJS. `verbatimModuleSyntax` conserva los imports y exige `import type` cuando corresponda. Los futuros imports relativos de módulos TypeScript deben usar la extensión de salida `.js` para funcionar después de compilar. Los tipos globales iniciales son los de Node; los tipos de las librerías se resolverán al importarlas.
 
 ## Trabajo colaborativo con Git
-
-| Rama | Responsabilidad |
-| --- | --- |
-| `main` | Versiones estables. |
-| `develop` | Integración del desarrollo del equipo. |
 | `feature/s1-us01-config` | Configuración inicial de esta historia. |
-
-Las tres ramas locales parten del mismo commit inicial de infraestructura. La rama activa al entregar US01 es `feature/s1-us01-config`. Para historias nuevas, partir de `develop`, crear una rama `feature/...`, realizar commits pequeños y solicitar revisión antes de integrar en `develop`. Integrar en `main` cuando la versión esté validada por el equipo. Coordinar entre los tres integrantes los cambios de configuración compartida y del lockfile.
-
-Ejemplo local para comenzar US02, cuando corresponda:
-
-```powershell
-git switch develop
-git switch -c feature/s1-us02-servidor
-```
-
-No se creó un repositorio remoto ni se publicaron cambios. La creación del remoto y las políticas de revisión en GitHub quedan a cargo del equipo con autorización. No se requieren eliminaciones de ramas, reescrituras de historial ni push forzado.
 
 ## Responsabilidades generales de MVC + Service
 
