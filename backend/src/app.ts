@@ -3,6 +3,7 @@ import express from "express";
 import homeRoutes from "./routes/homeRoutes.js";
 import propertyRoutes from "./routes/propertyRoutes.js"
 import contactRoutes from "./routes/contactRoutes.js"
+import currentPath from "./middlewares/currentPath.js";
 //evitar duplicar partes de paginas 
 import expressLayouts from "express-ejs-layouts";
 const app = express();
@@ -14,6 +15,7 @@ app.use(express.static("./public"));
 app.use(expressLayouts);
 //layout por defecto en main
 app.set("layout", "layouts/main");
+app.use(currentPath);
 //montaje de rutas 
 app.use("/", homeRoutes);
 app.use("/properties", propertyRoutes);

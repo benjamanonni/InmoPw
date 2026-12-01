@@ -1,0 +1,96 @@
+.footer {
+  background-color: var(--color-oliva-oscuro);
+  color: var(--color-marfil);
+  font-family: var(--font-texto);
+}
+
+.footer__contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 20px 32px;
+  display: grid;
+  gap: 32px;
+}
+
+.footer__logo {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.1;
+  color: var(--color-blanco);
+  text-decoration: none;
+}
+
+.footer__logo-nombre {
+  font-family: var(--font-titulos);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.footer__logo-bajada {
+  font-family: var(--font-titulos);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+.footer__lema {
+  margin: 16px 0 0;
+  color: var(--color-arena);
+}
+
+.footer__titulo {
+  margin: 0 0 16px;
+  font-family: var(--font-texto);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-arena);
+}
+
+.footer__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__link {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--color-marfil);
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-piedra);
+  text-underline-offset: 4px;
+}
+
+.footer__contacto {
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.footer__dato {
+  margin: 0 0 8px;
+}
+
+.footer__legal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  border-top: 1px solid var(--color-piedra);
+}
+
+.footer__copy {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-arena);
+}
+
+@media (min-width: 768px) {
+  .footer__contenedor {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
