@@ -1,0 +1,116 @@
+.header {
+  position: relative;
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-arena);
+}
+
+.header__contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  color: var(--color-oliva);
+  text-decoration: none;
+}
+
+.header__logo-nombre {
+  font-family: var(--font-titulos);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.header__logo-bajada {
+  font-family: var(--font-titulos);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+.header__toggle {
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--color-oliva);
+  cursor: pointer;
+}
+
+.header__nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 8px 20px 24px;
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-arena);
+}
+
+.header__nav--abierto {
+  display: block;
+}
+
+.header__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__link {
+  display: block;
+  padding: 12px 0;
+  font-family: var(--font-texto);
+  font-weight: 500;
+  color: var(--color-carbon);
+  text-decoration: none;
+}
+
+.header__link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-piedra);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (min-width: 768px) {
+  .header {
+    background-color: var(--color-oliva);
+    border-bottom: none;
+  }
+
+  .header__logo {
+    color: var(--color-blanco);
+  }
+
+  .header__toggle {
+    display: none;
+  }
+
+  .header__nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+    border: none;
+  }
+
+  .header__lista {
+    display: flex;
+    gap: 32px;
+    margin: 0;
+  }
+
+  .header__link {
+    padding: 4px 0;
+    color: var(--color-marfil);
+  }
+}

@@ -1,0 +1,79 @@
+:root {
+  --color-carbon: #272826;
+  --color-oliva: #3A4133;
+  --color-oliva-oscuro: #333A2F;
+  --color-piedra: #A79783;
+  --color-arena: #D3C8B9;
+  --color-marfil: #EEE8E1;
+  --color-blanco: #FFFFFF;
+
+  --font-titulos: "Playfair Display", Georgia, serif;
+  --font-texto: "Inter", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-texto);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-carbon);
+  background-color: var(--color-marfil);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 16px;
+  font-family: var(--font-titulos);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+a {
+  color: var(--color-oliva);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 52px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+}
