@@ -13,7 +13,8 @@
     "dev": "tsx watch src/server.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "db:init": "tsx src/config/initDb.ts"
   },
   "dependencies": {
     "better-sqlite3": "12.11.1",
