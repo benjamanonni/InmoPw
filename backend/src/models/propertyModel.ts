@@ -92,7 +92,6 @@ export const propertyModel = {
         return stmt.all() as PropertyType[];
     },
 
-
     findAllPublic(): PropertySummary[] {
         const stmt = db.prepare(`
       ${PROPERTY_BASE_SELECT}
@@ -102,5 +101,40 @@ export const propertyModel = {
         const rows = stmt.all() as PropertyRow[];
         return rows.map(mapRowToPropertySummary);
     },
+    //tambien buscamos por id 
+    findById(id: number): Property | null {
+    const stmt = db.prepare(`
+        ${PROPERTY_BASE_SELECT}
+        WHERE p.id = ?
+        AND p.activo = 1
+        AND p.estado = 'DISPONIBLE'
+    `);
+    //transofmr aobjeto sql en un objeto property
+    const row = stmt.get(id) as PropertyRow | undefined;
+    if (row === undefined) {
+        return null;
+    }
+  
+    return mapRowToProperty(row);
+},
+//buscamos propiedades similares para recomendar
+findRelated(id: number, limit: number): PropertySummary[] {
+    const stmt = db.prepare(`
+        ${PROPERTY_BASE_SELECT}
+        INNER JOIN Propiedad original
+            ON p.tipoPropiedadId = original.tipoPropiedadId
+            AND p.tipoOperacion = original.tipoOperacion
+        WHERE original.id = ?
+            AND p.id != original.id
+            AND p.activo = 1
+            AND p.estado = 'DISPONIBLE'
+        ORDER BY p.id DESC
+        LIMIT ?
+    `);
+
+    const rows = stmt.all(id, limit) as PropertyRow[];
+
+    return rows.map(mapRowToPropertySummary);
+},
 
 };

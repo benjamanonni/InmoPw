@@ -1,9 +1,10 @@
 import { propertyModel } from '../models/propertyModel.js';
-import type { PropertySummary, PropertyType } from '../types/property.js';
+import type { Property, PropertySummary, PropertyType } from '../types/property.js';
 
 export const MAX_FEATURED_PROPERTIES = 3;
 export const MAX_RELATED_PROPERTIES = 3;
 
+//metodo relacionado a todas las propiedades 
 export const propertyService = {
     getPropertyTypes(): PropertyType[] {
         return propertyModel.findTypes();
@@ -11,5 +12,14 @@ export const propertyService = {
     getPublicProperties(): PropertySummary[] {
         return propertyModel.findAllPublic();
     },
-
+    getPropertyById(id:number): Property{
+        const propiedad=propertyModel.findById(id);
+        if(propiedad===null){
+            throw new Error("no existe propiedad con ese id");
+        }
+        return propiedad;
+    },
+    getRelatedProperties(id: number): PropertySummary[]{
+        return propertyModel.findRelated(id,MAX_RELATED_PROPERTIES);
+    }
 };

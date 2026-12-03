@@ -15,6 +15,7 @@ app.use(express.static("./public"));
 app.use(expressLayouts);
 //layout por defecto en main
 app.set("layout", "layouts/main");
+
 app.use(currentPath);
 //montaje de rutas 
 app.use("/", homeRoutes);

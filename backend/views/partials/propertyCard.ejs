@@ -1,0 +1,8 @@
+<article class="property-card">
+  <a href="/properties/<%= property.id %>">
+    <img src="<%= property.imagenPrincipal %>" alt="" width="288" loading="lazy">
+    <h3><%= property.titulo %></h3>
+  </a>
+  <p><%= property.localidad %> · <%= property.tipoOperacion %></p>
+  <p>ARS <%= (property.precio / 100).toLocaleString("es-AR") %></p>
+</article>
