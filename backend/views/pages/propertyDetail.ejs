@@ -60,9 +60,9 @@
                                     <% } %>
             </ul>
             <!-- Enlace WhatsApp pendiente de tarea 7 -->
-            <button class="property-detail__contact">
-                <span>Contactar por WhatsApp</span>
-            </button>
+            <a class="property-detail__contact" href="<%= whatsappUrl %>" target="_blank" rel="noopener noreferrer">
+                Contactar por WhatsApp
+            </a>
         </div>
     </div>
     <!-- Descripción -->
@@ -74,6 +74,7 @@
     </section>
 
 </article>
+
 <section class="property-related">
     <h2>Propiedades relacionadas</h2>
     <% if (relatedProperties.length> 0) { %>
