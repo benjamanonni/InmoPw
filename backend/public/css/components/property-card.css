@@ -1,0 +1,176 @@
+.property-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-arena);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-piedra);
+}
+
+.property-card:focus-within {
+    outline: 2px solid var(--color-oliva);
+    outline-offset: 2px;
+}
+
+.property-card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-arena);
+    overflow: hidden;
+}
+
+.property-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.property-card__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: var(--font-texto);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.property-card__badge--venta {
+    background-color: var(--color-oliva);
+    color: var(--color-blanco);
+}
+
+.property-card__badge--alquiler {
+    background-color: var(--color-piedra);
+    color: var(--color-carbon);
+}
+
+.property-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px;
+    gap: 8px;
+}
+
+.property-card__type {
+    margin: 0;
+    font-family: var(--font-texto);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-piedra);
+}
+
+.property-card__title {
+    margin: 0;
+    font-family: var(--font-titulos);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-carbon);
+}
+
+.property-card__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.property-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.property-card__link:focus-visible {
+    outline: none;
+}
+
+.property-card__location {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--color-oliva-oscuro);
+}
+
+.property-card__features {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--color-carbon);
+}
+
+.property-card__feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.property-card__icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--color-piedra);
+}
+
+.property-card__footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-marfil);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.property-card__price {
+    margin: 0;
+    font-family: var(--font-texto);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-oliva);
+}
+
+.property-card__period {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-carbon);
+}
+
+.property-card__cta {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-oliva);
+}
+
+@media (min-width: 768px) {
+    .property-card__body {
+        padding: 20px;
+    }
+
+    .property-card__title {
+        font-size: 22px;
+    }
+
+    .property-card__price {
+        font-size: 20px;
+    }
+}
