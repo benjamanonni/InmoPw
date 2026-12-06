@@ -11,5 +11,8 @@ export const propertyService = {
     getPublicProperties(): PropertySummary[] {
         return propertyModel.findAllPublic();
     },
+    getFeaturedProperties(): PropertySummary[] {
+        return propertyModel.findFeatured(MAX_FEATURED_PROPERTIES);
+    },
 
 };

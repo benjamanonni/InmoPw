@@ -1,0 +1,119 @@
+.home-hero,
+.home-buscador,
+.home-categorias,
+.home-destacadas {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.home-hero__texto {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 18px;
+}
+
+.home-buscador__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-buscador__label {
+  width: 100%;
+  font-weight: 500;
+}
+
+.home-buscador__input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 16px;
+  font: inherit;
+  color: var(--color-carbon);
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-oliva);
+  border-radius: 4px;
+}
+
+.home-buscador__boton {
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-blanco);
+  background-color: var(--color-oliva);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.home-buscador__boton:hover {
+  background-color: var(--color-oliva-oscuro);
+}
+
+.home-buscador__input:focus-visible,
+.home-buscador__boton:focus-visible,
+.home-categorias__link:focus-visible {
+  outline: 3px solid var(--color-piedra);
+  outline-offset: 2px;
+}
+
+.home-categorias__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-categorias__link {
+  display: block;
+  padding: 24px 8px;
+  font-family: var(--font-titulos);
+  font-size: 18px;
+  text-align: center;
+  color: var(--color-carbon);
+  text-decoration: none;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-arena);
+  border-radius: 4px;
+}
+
+.home-categorias__link:hover {
+  border-color: var(--color-oliva);
+}
+
+.home-destacadas__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.home-destacadas__vacio {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .home-hero,
+  .home-buscador,
+  .home-categorias,
+  .home-destacadas {
+    padding: 64px 20px;
+  }
+
+  .home-categorias__lista {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .home-categorias__link {
+    font-size: 20px;
+  }
+
+  .home-destacadas__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

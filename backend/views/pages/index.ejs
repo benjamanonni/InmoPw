@@ -1,0 +1,39 @@
+<section class="home-hero">
+  <h1 class="home-hero__titulo">Encontrá tu próximo hogar en San Luis</h1>
+  <p class="home-hero__texto">Casas, departamentos, oficinas y terrenos en Villa Mercedes y alrededores. Te acompañamos desde la primera visita hasta la firma.</p>
+</section>
+
+<section class="home-buscador" aria-labelledby="buscador-titulo">
+  <h2 id="buscador-titulo" class="home-buscador__titulo">Buscá tu propiedad</h2>
+  <form action="/properties" method="get" role="search" class="home-buscador__form">
+    <label for="buscador-query" class="home-buscador__label">¿Qué estás buscando?</label>
+    <input type="search" id="buscador-query" name="query" class="home-buscador__input" placeholder="Ej.: casa con patio">
+    <button type="submit" class="home-buscador__boton">Buscar</button>
+  </form>
+</section>
+
+<section class="home-categorias" aria-labelledby="categorias-titulo">
+  <h2 id="categorias-titulo" class="home-categorias__titulo">Explorá por tipo de propiedad</h2>
+  <ul class="home-categorias__lista">
+    <% propertyTypes.forEach((tipo) => { %>
+      <li>
+        <a href="/properties?tipoPropiedadId=<%= tipo.id %>" class="home-categorias__link"><%= tipo.nombre %></a>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="home-destacadas" aria-labelledby="destacadas-titulo">
+  <h2 id="destacadas-titulo" class="home-destacadas__titulo">Propiedades destacadas</h2>
+  <% if (featuredProperties.length > 0) { %>
+    <ul class="home-destacadas__lista">
+      <% featuredProperties.forEach((property) => { %>
+        <li class="home-destacadas__item">
+          <%- include('../partials/propertyCard', { property }) %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="home-destacadas__vacio">Por ahora no hay propiedades destacadas. <a href="/properties">Mirá todo el catálogo</a>.</p>
+  <% } %>
+</section>
