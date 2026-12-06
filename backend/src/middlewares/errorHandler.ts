@@ -16,13 +16,25 @@ const PAGINAS_DE_ERROR: Record<number, { titulo: string; mensaje: string }> = {
   },
 };
 
+function obtenerStatus(err: unknown): number {
+  if (err instanceof HttpError) {
+    return err.status;
+  }
+
+  if (err instanceof Error && "status" in err && typeof err.status === "number" && err.status >= 400 && err.status < 500) {
+    return err.status;
+  }
+
+  return 500;
+}
+
 export default function errorHandler(err: unknown, req: Request, res: Response, next: NextFunction): void {
   if (res.headersSent) {
     next(err);
     return;
   }
 
-  const status = err instanceof HttpError ? err.status : 500;
+  const status = obtenerStatus(err);
 
   if (status >= 500) {
     console.error(`[${status}] ${req.method} ${req.originalUrl}`, err);
@@ -30,7 +42,7 @@ export default function errorHandler(err: unknown, req: Request, res: Response, 
     console.warn(`[${status}] ${req.method} ${req.originalUrl}: ${err instanceof Error ? err.message : ""}`);
   }
 
-  const pagina = PAGINAS_DE_ERROR[status] ?? PAGINAS_DE_ERROR[500];
+  const pagina = PAGINAS_DE_ERROR[status] ?? (status < 500 ? PAGINAS_DE_ERROR[400] : PAGINAS_DE_ERROR[500]);
 
   res.status(status).render("pages/error", {
     title: pagina.titulo,
