@@ -87,10 +87,9 @@ INSERT INTO Propiedad (
     85,
     NULL,
     2,
-    -- Recursos ficticios provisorios reutilizados de departamente_centrico
-    '/images/departamente_centrico/01_fachada.jpg',
-    '/images/departamente_centrico/02_living.jpg',
-    '/images/departamente_centrico/03_dormitorio.jpg'
+    '/images/oficina_comercial/01_recepcion.jpg',
+    '/images/oficina_comercial/02_despacho.jpg',
+    '/images/oficina_comercial/03_sala_reuniones.jpg'
   ),
   -- 4) Terreno en VENTA, disponible (superficieCubierta, dormitorios y banos = NULL)
   (
@@ -108,10 +107,9 @@ INSERT INTO Propiedad (
     NULL,
     NULL,
     NULL,
-    -- Recursos ficticios provisorios reutilizados de casa_el_morro
-    '/images/casa_el_morro/01_fachada (2).jpg',
-    '/images/casa_el_morro/02_comedor.jpg',
-    '/images/casa_el_morro/03_patio.jpg'
+    '/images/terreno_esquina/01_esquina.jpg',
+    '/images/terreno_esquina/02_frente.jpg',
+    '/images/terreno_esquina/03_lateral.jpg'
   ),
   -- 5) Segunda Casa en VENTA (sirve para probar relacionadas, orden por precio y filtro por localidad)
   (
@@ -149,9 +147,9 @@ INSERT INTO Propiedad (
     35,
     0,
     1,
-    '/images/departamente_centrico/01_fachada.jpg',
-    '/images/departamente_centrico/02_living.jpg',
-    '/images/departamente_centrico/03_dormitorio.jpg'
+    '/images/monoambiente_moderno/01_ambiente_unico.jpg',
+    '/images/monoambiente_moderno/02_kitchenette.jpg',
+    '/images/monoambiente_moderno/03_living_y_guardado.jpg'
   ),
   -- 7) Casa VENDIDA (aunque destacada = 1, NO debe aparecer en Home, catálogo ni detalle)
   (

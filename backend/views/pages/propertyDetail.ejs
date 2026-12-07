@@ -1,0 +1,92 @@
+<article class="property-detail">
+    <div class="property-detail__content">
+        <!-- Galería de imágenes -->
+        <div class="property-detail__gallery">
+            <div class="property-imagen-principal">
+                <img src="<%= property.imagenPrincipal %>" alt="Imagen principal">
+            </div>
+            <div class="property-detail__thumbnails">
+                <button aria-pressed="true">
+                    <img src="<%= property.imagenPrincipal %>" alt="Imagen principal">
+                </button>
+                <button aria-pressed="false">
+                    <img src="<%= property.imagenSecundaria %>" alt="Imagen secundaria">
+                </button>
+                <button aria-pressed="false">
+                    <img src="<%= property.imagenTerciaria %>" alt="Imagen terciaria">
+                </button>
+            </div>
+
+        </div>
+        <!-- Información de la propiedad -->
+        <div class="property-detail__info">
+            <h1>
+                <%= property.titulo %>
+            </h1>
+            <p>
+                <span class="property-detail__location">
+                    <%= property.localidad %>,
+                        <%= property.direccion %>
+                </span>
+            </p>
+            <p>
+                <span class="property-detail__type">
+                    <%= property.tipoPropiedad.nombre %>
+                </span>
+
+            </p>
+            <span class="property-detail__operation">
+                <%= property.tipoOperacion %>
+            </span>
+            <p class="property-detail__price">
+                ARS <%= (property.precio / 100).toLocaleString("es-AR") %>
+            </p>
+            <ul class="property-detail__features">
+                <li>
+                    Superficie total: <%= property.superficieTotal %> m²
+                </li>
+                <% if (property.superficieCubierta !==null) { %>
+                    <li>
+                        Superficie cubierta: <%= property.superficieCubierta %> m²
+                    </li>
+                    <% } %>
+                        <% if (property.dormitorios !==null) { %>
+                            <li>Dormitorios: <%= property.dormitorios %>
+                            </li>
+                            <% } %>
+                                <% if (property.banos !==null) { %>
+                                    <li>Baños: <%= property.banos %>
+                                    </li>
+                                    <% } %>
+            </ul>
+            <!-- Enlace WhatsApp pendiente de tarea 7 -->
+            <a class="property-detail__contact" href="<%= whatsappUrl %>" target="_blank" rel="noopener noreferrer">
+                Contactar por WhatsApp
+            </a>
+        </div>
+    </div>
+    <!-- Descripción -->
+    <section class="property-detail__description">
+        <h2>Descripción</h2>
+        <p>
+            <%= property.descripcion %>
+        </p>
+    </section>
+
+</article>
+
+<section class="property-related">
+    <h2>Propiedades relacionadas</h2>
+    <% if (relatedProperties.length> 0) { %>
+        <div class="property-related__grid">
+            <% relatedProperties.forEach(function(related) { %>
+                <%- include("../partials/propertyCard", { property: related }) %>
+                    <% }); %>
+
+        </div>
+        <% } else { %>
+            <p>No hay propiedades relacionadas disponibles.</p>
+            <% } %>
+</section>
+<!--le indicamos al navegador que ejecute ese script al final de ejecutar el html-->
+<script src="/js/property-gallery.js" defer></script>
