@@ -103,4 +103,15 @@ export const propertyModel = {
         return rows.map(mapRowToPropertySummary);
     },
 
+    findFeatured(limit: number): PropertySummary[] {
+        const stmt = db.prepare(`
+      ${PROPERTY_BASE_SELECT}
+      WHERE p.activo = 1 AND p.estado = 'DISPONIBLE' AND p.destacada = 1
+      ORDER BY p.id DESC
+      LIMIT ?
+    `);
+        const rows = stmt.all(limit) as PropertyRow[];
+        return rows.map(mapRowToPropertySummary);
+    },
+
 };
