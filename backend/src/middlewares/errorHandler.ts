@@ -10,6 +10,14 @@ const PAGINAS_DE_ERROR: Record<number, { titulo: string; mensaje: string }> = {
     titulo: "Página no encontrada",
     mensaje: "La página que buscás no existe o la propiedad ya no está publicada.",
   },
+   413: {
+    titulo: "Solicitud demasiado grande",
+    mensaje: "El cuerpo de la solicitud supera el tamaño permitido.",
+  },
+    415: {
+    titulo: "Formato no admitido",
+    mensaje: "El contenido enviado debe estar en formato JSON.",
+  },
   500: {
     titulo: "Algo salió mal",
     mensaje: "Tuvimos un problema al cargar la página. Intentá de nuevo en unos minutos.",
@@ -44,10 +52,16 @@ export default function errorHandler(err: unknown, req: Request, res: Response, 
 
   const pagina = PAGINAS_DE_ERROR[status] ?? (status < 500 ? PAGINAS_DE_ERROR[400] : PAGINAS_DE_ERROR[500]);
 
-  res.status(status).render("pages/error", {
+  if (req.path === "/api" || req.path.startsWith("/api/")) {
+    res.status(status).json({
+        error: pagina.mensaje
+    });
+} else {
+    res.status(status).render("pages/error", {
     title: pagina.titulo,
     status,
     mensaje: pagina.mensaje,
     estilos: ["errors"],
   });
+}
 }
