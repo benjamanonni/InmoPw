@@ -4,6 +4,8 @@ import homeRoutes from "./routes/homeRoutes.js";
 import propertyRoutes from "./routes/propertyRoutes.js"
 import contactRoutes from "./routes/contactRoutes.js"
 import currentPath from "./middlewares/currentPath.js";
+import notFound from "./middlewares/notFound.js";
+import errorHandler from "./middlewares/errorHandler.js";
 //evitar duplicar partes de paginas 
 import expressLayouts from "express-ejs-layouts";
 const app = express();
@@ -21,4 +23,6 @@ app.use(currentPath);
 app.use("/", homeRoutes);
 app.use("/properties", propertyRoutes);
 app.use("/contact", contactRoutes);
+app.use(notFound);
+app.use(errorHandler);
 export default app

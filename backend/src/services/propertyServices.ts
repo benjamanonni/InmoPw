@@ -12,6 +12,10 @@ export const propertyService = {
     getPublicProperties(): PropertySummary[] {
         return propertyModel.findAllPublic();
     },
+    getFeaturedProperties(): PropertySummary[] {
+        return propertyModel.findFeatured(MAX_FEATURED_PROPERTIES);
+    },
+
     getPropertyById(id:number): Property{
         const propiedad=propertyModel.findById(id);
         if(propiedad===null){
