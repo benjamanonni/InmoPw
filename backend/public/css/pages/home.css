@@ -1,7 +1,8 @@
 .home-buscador,
 .home-categorias,
 .home-destacadas,
-.home-nosotros {
+.home-nosotros,
+.home-whatsapp {
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px 20px;
@@ -244,6 +245,56 @@
   stroke-linejoin: round;
 }
 
+.home-whatsapp__banda {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 24px;
+  color: var(--color-blanco);
+  background-color: var(--color-oliva);
+  border-radius: 8px;
+}
+
+.home-whatsapp__icono {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-whatsapp__titulo {
+  margin: 0 0 4px;
+}
+
+.home-whatsapp__bajada {
+  margin: 0;
+  color: var(--color-marfil);
+}
+
+.home-whatsapp__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-weight: 500;
+  color: var(--color-oliva);
+  background-color: var(--color-blanco);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.home-whatsapp__boton:hover {
+  background-color: var(--color-marfil);
+}
+
+.home-whatsapp__boton:focus-visible {
+  outline: 3px solid var(--color-blanco);
+  outline-offset: 2px;
+}
+
 @media (min-width: 768px) {
   .home-hero {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -263,7 +314,8 @@
   .home-buscador,
   .home-categorias,
   .home-destacadas,
-  .home-nosotros {
+  .home-nosotros,
+  .home-whatsapp {
     padding: 40px 20px;
   }
 
@@ -315,5 +367,17 @@
     margin-left: 24px;
     padding-left: 24px;
     border-left: 1px solid var(--color-arena);
+  }
+
+  .home-whatsapp__banda {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 40px;
+  }
+
+  .home-whatsapp__texto {
+    padding-left: 24px;
+    border-left: 1px solid var(--color-piedra);
   }
 }
