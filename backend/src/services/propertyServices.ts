@@ -1,5 +1,6 @@
 import { propertyModel } from '../models/propertyModel.js';
 import type { Property, PropertySummary, PropertyType } from '../types/property.js';
+import { NotFoundError } from '../utils/httpErrors.js';
 
 export const MAX_FEATURED_PROPERTIES = 3;
 export const MAX_RELATED_PROPERTIES = 3;
@@ -19,7 +20,7 @@ export const propertyService = {
     getPropertyById(id:number): Property{
         const propiedad=propertyModel.findById(id);
         if(propiedad===null){
-            throw new Error("no existe propiedad con ese id");
+            throw new NotFoundError("no existe propiedad con ese id");
         }
         return propiedad;
     },
