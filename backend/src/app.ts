@@ -6,6 +6,7 @@ import contactRoutes from "./routes/contactRoutes.js"
 import currentPath from "./middlewares/currentPath.js";
 import notFound from "./middlewares/notFound.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import { contactInfo } from "./config/contact.js";
 //evitar duplicar partes de paginas 
 import expressLayouts from "express-ejs-layouts";
 const app = express();
@@ -17,6 +18,7 @@ app.use(express.static("./public"));
 app.use(expressLayouts);
 //layout por defecto en main
 app.set("layout", "layouts/main");
+app.locals.contactInfo = contactInfo;
 
 app.use(currentPath);
 //montaje de rutas 
