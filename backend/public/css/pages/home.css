@@ -255,6 +255,10 @@
     padding: 64px 40px 64px 0;
   }
 
+  .home-hero__titulo {
+    font-size: clamp(36px, 4.5vw, 52px);
+  }
+
   .home-hero__imagen {
     height: 100%;
     min-height: 420px;
