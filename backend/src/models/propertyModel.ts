@@ -2,6 +2,8 @@ import db from '../config/database.js';
 import type {
     OperationType,
     Property,
+    PropertyFilters,
+    PropertySortOrder,
     PropertyStatus,
     PropertySummary,
     PropertyType,
@@ -54,6 +56,17 @@ export const PROPERTY_BASE_SELECT = `
   INNER JOIN TipoPropiedad tp ON p.tipoPropiedadId = tp.id
 `;
 
+const ALLOWED_ORDER_BY: Record<PropertySortOrder, string> = {
+    asc: 'ORDER BY p.precio ASC, p.id DESC',
+    desc: 'ORDER BY p.precio DESC, p.id DESC',
+};
+
+const DEFAULT_ORDER_BY = 'ORDER BY p.id DESC';
+
+function escapeLikePattern(value: string): string {
+    return value.replace(/[\\%_]/g, '\\$&');
+}
+
 export function mapRowToPropertySummary(row: PropertyRow): PropertySummary {
     return {
         id: row.id,
@@ -103,23 +116,23 @@ export const propertyModel = {
     },
     //tambien buscamos por id 
     findById(id: number): Property | null {
-    const stmt = db.prepare(`
+        const stmt = db.prepare(`
         ${PROPERTY_BASE_SELECT}
         WHERE p.id = ?
         AND p.activo = 1
         AND p.estado = 'DISPONIBLE'
     `);
-    //transofmr aobjeto sql en un objeto property
-    const row = stmt.get(id) as PropertyRow | undefined;
-    if (row === undefined) {
-        return null;
-    }
-  
-    return mapRowToProperty(row);
-},
-//buscamos propiedades similares para recomendar
-findRelated(id: number, limit: number): PropertySummary[] {
-    const stmt = db.prepare(`
+        //transofmr aobjeto sql en un objeto property
+        const row = stmt.get(id) as PropertyRow | undefined;
+        if (row === undefined) {
+            return null;
+        }
+
+        return mapRowToProperty(row);
+    },
+    //buscamos propiedades similares para recomendar
+    findRelated(id: number, limit: number): PropertySummary[] {
+        const stmt = db.prepare(`
         ${PROPERTY_BASE_SELECT}
         INNER JOIN Propiedad original
             ON p.tipoPropiedadId = original.tipoPropiedadId
@@ -132,10 +145,10 @@ findRelated(id: number, limit: number): PropertySummary[] {
         LIMIT ?
     `);
 
-    const rows = stmt.all(id, limit) as PropertyRow[];
+        const rows = stmt.all(id, limit) as PropertyRow[];
 
-    return rows.map(mapRowToPropertySummary);
-},
+        return rows.map(mapRowToPropertySummary);
+    },
 
     findFeatured(limit: number): PropertySummary[] {
         const stmt = db.prepare(`
@@ -145,6 +158,71 @@ findRelated(id: number, limit: number): PropertySummary[] {
       LIMIT ?
     `);
         const rows = stmt.all(limit) as PropertyRow[];
+        return rows.map(mapRowToPropertySummary);
+    },
+
+    findLocations(): string[] {
+        const stmt = db.prepare(`
+      SELECT DISTINCT localidad
+      FROM Propiedad
+      WHERE activo = 1 AND estado = 'DISPONIBLE'
+      ORDER BY localidad ASC
+    `);
+        const rows = stmt.all() as { localidad: string }[];
+        return rows.map((row) => row.localidad);
+    },
+
+    findAll(filters: PropertyFilters = {}): PropertySummary[] {
+        const conditions: string[] = [
+            'p.activo = 1',
+            "p.estado = 'DISPONIBLE'",
+        ];
+        const params: Record<string, string | number> = {};
+
+        const normalizedQuery = filters.query?.trim();
+        if (normalizedQuery) {
+            conditions.push("LOWER(p.titulo) LIKE LOWER(@query) ESCAPE '\\'");
+            params.query = `%${escapeLikePattern(normalizedQuery)}%`;
+        }
+
+        if (filters.tipoPropiedadId !== undefined) {
+            conditions.push('p.tipoPropiedadId = @tipoPropiedadId');
+            params.tipoPropiedadId = filters.tipoPropiedadId;
+        }
+
+        if (filters.tipoOperacion !== undefined) {
+            conditions.push('p.tipoOperacion = @tipoOperacion');
+            params.tipoOperacion = filters.tipoOperacion;
+        }
+
+        const normalizedLocation = filters.localidad?.trim();
+        if (normalizedLocation) {
+            conditions.push('LOWER(p.localidad) = LOWER(@localidad)');
+            params.localidad = normalizedLocation;
+        }
+
+        if (filters.precioMin !== undefined) {
+            conditions.push('p.precio >= @precioMin');
+            params.precioMin = filters.precioMin;
+        }
+
+        if (filters.precioMax !== undefined) {
+            conditions.push('p.precio <= @precioMax');
+            params.precioMax = filters.precioMax;
+        }
+
+        const orderByClause = filters.orden
+            ? ALLOWED_ORDER_BY[filters.orden]
+            : DEFAULT_ORDER_BY;
+
+        const sql = `
+      ${PROPERTY_BASE_SELECT}
+      WHERE ${conditions.join(' AND ')}
+      ${orderByClause}
+    `;
+
+        const stmt = db.prepare(sql);
+        const rows = stmt.all(params) as PropertyRow[];
         return rows.map(mapRowToPropertySummary);
     },
 

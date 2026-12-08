@@ -24,7 +24,27 @@ export const propertyService = {
         }
         return propiedad;
     },
-    getRelatedProperties(id: number): PropertySummary[]{
-        return propertyModel.findRelated(id,MAX_RELATED_PROPERTIES);
+    getRelatedProperties(id: number): PropertySummary[] {
+        return propertyModel.findRelated(id, MAX_RELATED_PROPERTIES);
+    },
+    getPropertyLocations(): string[] {
+        return propertyModel.findLocations();
+    },
+    getProperties(filters: PropertyFilters = {}): PropertySummary[] {
+        if (
+            filters.precioMin !== undefined &&
+            filters.precioMax !== undefined &&
+            filters.precioMin > filters.precioMax
+        ) {
+            throw new BadRequestError('El precio mínimo no puede ser mayor al precio máximo.');
+        }
+
+        if (filters.orden !== undefined && filters.tipoOperacion === undefined) {
+            throw new BadRequestError(
+                'Para ordenar por precio es necesario seleccionar una modalidad comercial (VENTA o ALQUILER).'
+            );
+        }
+
+        return propertyModel.findAll(filters);
     }
 };
