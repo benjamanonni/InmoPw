@@ -1,0 +1,148 @@
+<% const precioMinPesos=filters.precioMin !==undefined ? filters.precioMin / 100 : '' ; const
+    precioMaxPesos=filters.precioMax !==undefined ? filters.precioMax / 100 : '' ; const hasActiveFilters=Boolean(
+    filters.query || filters.tipoPropiedadId !==undefined || filters.tipoOperacion || filters.localidad ||
+    filters.precioMin !==undefined || filters.precioMax !==undefined || filters.orden ); const
+    totalResultados=properties.length; const etiquetaResultados=totalResultados===1 ? '1 propiedad' :
+    `${totalResultados} propiedades`; %>
+
+    <section class="catalog" aria-labelledby="catalog-heading">
+        <div class="catalog__container">
+            <aside class="catalog__sidebar" aria-label="Filtros de propiedades">
+                <form class="catalog-filters" action="/properties" method="GET">
+                    <div class="catalog-filters__group">
+                        <label class="catalog-filters__label" for="filter-query">Buscar por título</label>
+                        <input id="filter-query" name="query" type="search" class="catalog-filters__input"
+                            placeholder="Ej: casa, céntrico, patio..." value="<%= filters.query || '' %>">
+                    </div>
+
+                    <fieldset class="catalog-filters__fieldset">
+                        <legend class="catalog-filters__legend">Operación</legend>
+                        <label class="catalog-filters__option">
+                            <input type="radio" name="tipoOperacion" value="" class="catalog-filters__radio"
+                                <%=!filters.tipoOperacion ? 'checked' : '' %>
+                            >
+                            <span>Todas</span>
+                        </label>
+                        <label class="catalog-filters__option">
+                            <input type="radio" name="tipoOperacion" value="VENTA" class="catalog-filters__radio"
+                                <%=filters.tipoOperacion==='VENTA' ? 'checked' : '' %>
+                            >
+                            <span>Venta</span>
+                        </label>
+                        <label class="catalog-filters__option">
+                            <input type="radio" name="tipoOperacion" value="ALQUILER" class="catalog-filters__radio"
+                                <%=filters.tipoOperacion==='ALQUILER' ? 'checked' : '' %>
+                            >
+                            <span>Alquiler</span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="catalog-filters__fieldset">
+                        <legend class="catalog-filters__legend">Tipo</legend>
+                        <label class="catalog-filters__option">
+                            <input type="radio" name="tipoPropiedadId" value="" class="catalog-filters__radio"
+                                <%=filters.tipoPropiedadId===undefined ? 'checked' : '' %>
+                            >
+                            <span>Todos</span>
+                        </label>
+                        <% types.forEach((type)=> { %>
+                            <label class="catalog-filters__option">
+                                <input type="radio" name="tipoPropiedadId" value="<%= type.id %>"
+                                    class="catalog-filters__radio" <%=filters.tipoPropiedadId===type.id ? 'checked' : ''
+                                    %>
+                                >
+                                <span>
+                                    <%= type.nombre %>
+                                </span>
+                            </label>
+                            <% }) %>
+                    </fieldset>
+
+                    <div class="catalog-filters__group">
+                        <label class="catalog-filters__label" for="filter-location">Ubicación</label>
+                        <select id="filter-location" name="localidad" class="catalog-filters__select">
+                            <option value="">Todas las localidades</option>
+                            <% locations.forEach((location)=> { %>
+                                <% const isSelected=Boolean( filters.localidad &&
+                                    filters.localidad.toLowerCase()===location.toLowerCase() ); %>
+                                    <option value="<%= location %>" <%=isSelected ? 'selected' : '' %>>
+                                        <%= location %>
+                                    </option>
+                                    <% }) %>
+                        </select>
+                    </div>
+
+                    <fieldset class="catalog-filters__fieldset">
+                        <legend class="catalog-filters__legend">Precio (ARS)</legend>
+                        <div class="catalog-filters__price-row">
+                            <div class="catalog-filters__price-field">
+                                <label class="catalog-filters__sublabel" for="filter-price-min">Desde</label>
+                                <input id="filter-price-min" name="precioMin" type="number" min="0" step="any"
+                                    inputmode="decimal" class="catalog-filters__input" placeholder="Mínimo"
+                                    value="<%= precioMinPesos %>">
+                            </div>
+                            <div class="catalog-filters__price-field">
+                                <label class="catalog-filters__sublabel" for="filter-price-max">Hasta</label>
+                                <input id="filter-price-max" name="precioMax" type="number" min="0" step="any"
+                                    inputmode="decimal" class="catalog-filters__input" placeholder="Máximo"
+                                    value="<%= precioMaxPesos %>">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="catalog-filters__group">
+                        <label class="catalog-filters__label" for="filter-sort">Ordenar por</label>
+                        <select id="filter-sort" name="orden" class="catalog-filters__select">
+                            <option value="" <%=!filters.orden ? 'selected' : '' %>>Más recientes</option>
+                            <option value="asc" <%=filters.orden==='asc' ? 'selected' : '' %>>Menor precio</option>
+                            <option value="desc" <%=filters.orden==='desc' ? 'selected' : '' %>>Mayor precio</option>
+                        </select>
+                        <p class="catalog-filters__hint">
+                            Para ordenar por precio, seleccioná Venta o Alquiler.
+                        </p>
+                    </div>
+
+                    <div class="catalog-filters__actions">
+                        <button type="submit" class="catalog-filters__submit">Aplicar filtros</button>
+                        <% if (hasActiveFilters) { %>
+                            <a href="/properties" class="catalog-filters__reset">Limpiar filtros</a>
+                            <% } %>
+                    </div>
+                </form>
+            </aside>
+
+            <div class="catalog__content">
+                <header class="catalog__header">
+                    <h1 id="catalog-heading" class="catalog__title">Propiedades</h1>
+                    <p class="catalog__count" aria-live="polite">
+                        <%= etiquetaResultados %>
+                    </p>
+                </header>
+
+                <% if (properties.length> 0) { %>
+                    <div class="catalog__grid">
+                        <% properties.forEach((property)=> { %>
+                            <%- include('../partials/propertyCard', { property }) %>
+                                <% }) %>
+                    </div>
+                    <% } else { %>
+                        <div class="catalog-empty">
+                            <svg class="catalog-empty__icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                <path d="M8 54H56" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                <path d="M14 54V26L26 20V54" stroke="currentColor" stroke-width="2"
+                                    stroke-linejoin="round" />
+                                <path d="M26 54V12L42 18V54" stroke="currentColor" stroke-width="2"
+                                    stroke-linejoin="round" />
+                                <path d="M42 54V30L50 33V54" stroke="currentColor" stroke-width="2"
+                                    stroke-linejoin="round" />
+                                <path d="M31 24V28M36 26V30M31 34V38M36 36V40M19 31V35M19 41V45" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            <h2 class="catalog-empty__title">No se encontraron propiedades</h2>
+                            <p class="catalog-empty__text">Probá con otros filtros o ajustá tu búsqueda.</p>
+                            <a href="/properties" class="catalog-empty__btn">Limpiar filtros</a>
+                        </div>
+                        <% } %>
+            </div>
+        </div>
+    </section>
