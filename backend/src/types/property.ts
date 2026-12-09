@@ -42,3 +42,23 @@ export interface PropertyFilters {
     precioMax?: number;
     orden?: PropertySortOrder;
 }
+
+export interface PropertyCreateInput {
+    tipoPropiedadId: number;
+    titulo: string;
+    descripcion: string;
+    localidad: string;
+    direccion: string;
+    precio: number;
+    tipoOperacion: OperationType;
+    superficieTotal: number;
+    superficieCubierta: number | null;
+    dormitorios: number | null;
+    banos: number | null;
+    imagenPrincipal: string;
+    imagenSecundaria: string;
+    imagenTerciaria: string;
+    destacada: boolean;
+}
+
+export type PropertyUpdateInput = PropertyCreateInput;
