@@ -2,11 +2,13 @@ import db from '../config/database.js';
 import type {
     OperationType,
     Property,
+    PropertyCreateInput,
     PropertyFilters,
     PropertySortOrder,
     PropertyStatus,
     PropertySummary,
     PropertyType,
+    PropertyUpdateInput,
 } from '../types/property.js';
 
 export interface PropertyRow {
@@ -224,6 +226,83 @@ export const propertyModel = {
         const stmt = db.prepare(sql);
         const rows = stmt.all(params) as PropertyRow[];
         return rows.map(mapRowToPropertySummary);
+    },
+
+    // US15 (admin): todas las propiedades, sin filtrar por activo ni estado
+    findAllAdmin(): Property[] {
+        const stmt = db.prepare(`
+      ${PROPERTY_BASE_SELECT}
+      ORDER BY p.id DESC
+    `);
+        const rows = stmt.all() as PropertyRow[];
+        return rows.map(mapRowToProperty);
+    },
+
+    // US15 (admin): una propiedad por id, aunque esté inactiva o vendida
+    findByIdAdmin(id: number): Property | null {
+        const stmt = db.prepare(`
+      ${PROPERTY_BASE_SELECT}
+      WHERE p.id = ?
+    `);
+        const row = stmt.get(id) as PropertyRow | undefined;
+        if (row === undefined) {
+            return null;
+        }
+        return mapRowToProperty(row);
+    },
+
+    // US15: cuántas destacadas ve hoy el público (activas, disponibles y con destacada = 1)
+    countPublicFeatured(): number {
+        const stmt = db.prepare(`
+      SELECT COUNT(*) AS cantidad
+      FROM Propiedad
+      WHERE activo = 1 AND estado = 'DISPONIBLE' AND destacada = 1
+    `);
+        const fila = stmt.get() as { cantidad: number };
+        return fila.cantidad;
+    },
+
+    // US15: alta; estado y activo los pone el servidor, no el admin
+    insert(datos: PropertyCreateInput): number {
+        const stmt = db.prepare(`
+      INSERT INTO Propiedad (
+        tipoPropiedadId, titulo, descripcion, localidad, direccion,
+        precio, tipoOperacion, estado, destacada, activo,
+        superficieTotal, superficieCubierta, dormitorios, banos,
+        imagenPrincipal, imagenSecundaria, imagenTerciaria
+      ) VALUES (
+        @tipoPropiedadId, @titulo, @descripcion, @localidad, @direccion,
+        @precio, @tipoOperacion, 'DISPONIBLE', @destacada, 1,
+        @superficieTotal, @superficieCubierta, @dormitorios, @banos,
+        @imagenPrincipal, @imagenSecundaria, @imagenTerciaria
+      )
+    `);
+        const resultado = stmt.run({ ...datos, destacada: datos.destacada ? 1 : 0 });
+        return Number(resultado.lastInsertRowid);
+    },
+
+    // US15: edición; no toca estado ni activo (solo cambian por procesos de negocio)
+    update(id: number, datos: PropertyUpdateInput): void {
+        const stmt = db.prepare(`
+      UPDATE Propiedad SET
+        tipoPropiedadId = @tipoPropiedadId, titulo = @titulo, descripcion = @descripcion,
+        localidad = @localidad, direccion = @direccion, precio = @precio,
+        tipoOperacion = @tipoOperacion, destacada = @destacada,
+        superficieTotal = @superficieTotal, superficieCubierta = @superficieCubierta,
+        dormitorios = @dormitorios, banos = @banos, imagenPrincipal = @imagenPrincipal,
+        imagenSecundaria = @imagenSecundaria, imagenTerciaria = @imagenTerciaria
+      WHERE id = @id
+    `);
+        stmt.run({ ...datos, destacada: datos.destacada ? 1 : 0, id });
+    },
+
+    // US15: baja lógica; la fila y su historial se conservan
+    deactivate(id: number): void {
+        const stmt = db.prepare(`
+      UPDATE Propiedad SET activo = 0, destacada = 0
+      WHERE id = ?
+    `);
+        stmt.run(id);
     },
 
 };

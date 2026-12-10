@@ -36,6 +36,13 @@ function obtenerStatus(err: unknown): number {
   return 500;
 }
 
+function cuerpoDeErrorApi(err: unknown, status: number, mensajeGenerico: string): { error: string; code?: string } {
+  if (err instanceof HttpError && status < 500) {
+    return { error: err.message, code: err.code };
+  }
+  return { error: mensajeGenerico };
+}
+
 export default function errorHandler(err: unknown, req: Request, res: Response, next: NextFunction): void {
   if (res.headersSent) {
     next(err);
@@ -53,9 +60,7 @@ export default function errorHandler(err: unknown, req: Request, res: Response, 
   const pagina = PAGINAS_DE_ERROR[status] ?? (status < 500 ? PAGINAS_DE_ERROR[400] : PAGINAS_DE_ERROR[500]);
 
   if (req.path === "/api" || req.path.startsWith("/api/")) {
-    res.status(status).json({
-        error: pagina.mensaje
-    });
+    res.status(status).json(cuerpoDeErrorApi(err, status, pagina.mensaje));
 } else {
     res.status(status).render("pages/error", {
     title: pagina.titulo,
