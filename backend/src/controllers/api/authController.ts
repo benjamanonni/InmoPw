@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { authService } from '../../services/authService.js';
 import { BadRequestError, HttpError } from '../../utils/httpErrors.js';
-import type { AuthIdentity } from '../../types/user.js';
+import type { AuthRequest } from '../../types/auth.js';
 
 export const authController = {
     async login(req: Request, res: Response): Promise<void> {
@@ -23,7 +23,7 @@ export const authController = {
     },
 
     async changePassword(
-        req: Request & { user?: AuthIdentity },
+        req: Request & { user?: AuthRequest },
         res: Response
     ): Promise<void> {
         if (!req.user) {

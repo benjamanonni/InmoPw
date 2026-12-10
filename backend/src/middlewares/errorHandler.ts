@@ -50,6 +50,9 @@ export default function errorHandler(err: unknown, req: Request, res: Response, 
   }
 
   const status = obtenerStatus(err);
+  if (status === 401 && !res.get("WWW-Authenticate")) {
+    res.set("WWW-Authenticate", "Bearer");
+}
 
   if (status >= 500) {
     console.error(`[${status}] ${req.method} ${req.originalUrl}`, err);
