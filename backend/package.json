@@ -15,7 +15,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "db:init": "tsx src/config/initDb.ts",
-    "db:seed": "tsx src/config/seedDb.ts"
+    "db:seed": "tsx src/config/seedDb.ts",
+    "db:init-admin": "tsx src/config/initAdmin.ts"
   },
   "dependencies": {
     "better-sqlite3": "12.11.1",
