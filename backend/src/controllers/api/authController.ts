@@ -23,7 +23,7 @@ export const authController = {
     },
 
     async changePassword(
-        req: Request & { user?: AuthRequest },
+        req: AuthRequest,
         res: Response
     ): Promise<void> {
         if (!req.user) {
