@@ -7,6 +7,11 @@ import requireRole, {
 
 const router = Router();
 
+router.use((_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+});
+
 router.use(verifyToken);
 router.use(requireRole("ADMIN"));
 router.use(requirePasswordChanged);
