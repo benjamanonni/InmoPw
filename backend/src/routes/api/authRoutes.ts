@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { authController } from '../../controllers/api/authController.js';
 import requireJson from '../../middlewares/requireJson.js';
+import verifyToken from '../../middlewares/verifyToken.js';
 
 const router = Router();
 
@@ -10,7 +11,12 @@ router.use((_req, res, next) => {
 });
 
 router.post('/login', requireJson, authController.login);
+router.post(
+    '/change-password',
+    verifyToken,
+    requireJson,
+    authController.changePassword
+);
 
-// El cambio de contraseña se habilitará en US14 con verifyToken.
 
 export default router;
