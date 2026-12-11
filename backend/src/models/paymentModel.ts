@@ -14,6 +14,15 @@ export interface PaymentVoidInput {
     motivoAnulacion: string;
 }
 
+// US19: pago vigente con la cuota a la que pertenece. El Service lo ubica en su cuota
+// y al cliente solo le muestra id, fechaPago e importe.
+export interface ActivePaymentRow {
+    id: number;
+    cuotaId: number;
+    fechaPago: string;
+    importe: number;
+}
+
 const PAYMENT_SELECT_COLUMNS = `
     id,
     cuotaId,
@@ -122,5 +131,43 @@ export const paymentModel = {
     `);
         const resultado = stmt.run({ ...datos, id });
         return resultado.changes === 1;
+    },
+
+    // US19: todos los pagos de una operación (vigentes y anulados), para el detalle del ADMIN
+    findByOperationId(operacionId: number): Payment[] {
+        const stmt = db.prepare(`
+      SELECT
+        p.id,
+        p.cuotaId,
+        p.administradorId,
+        p.fechaPago,
+        p.importe,
+        p.fechaAnulacion,
+        p.administradorAnulacionId,
+        p.motivoAnulacion
+      FROM Pago p
+      INNER JOIN Cuota c ON p.cuotaId = c.id
+      WHERE c.operacionId = ?
+      ORDER BY p.id ASC
+    `);
+        const rows = stmt.all(operacionId) as PaymentRow[];
+        return rows.map(mapRowToPayment);
+    },
+
+    // US19: solo los pagos vigentes de una operación, con lo mínimo para el portal del cliente
+    findActiveByOperationId(operacionId: number): ActivePaymentRow[] {
+        const stmt = db.prepare(`
+      SELECT
+        p.id,
+        p.cuotaId,
+        p.fechaPago,
+        p.importe
+      FROM Pago p
+      INNER JOIN Cuota c ON p.cuotaId = c.id
+      WHERE c.operacionId = ?
+        AND p.fechaAnulacion IS NULL
+      ORDER BY p.id ASC
+    `);
+        return stmt.all(operacionId) as ActivePaymentRow[];
     },
 };

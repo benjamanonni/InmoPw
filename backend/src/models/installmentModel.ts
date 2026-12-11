@@ -1,6 +1,30 @@
 import db from '../config/database.js';
-import type { InstallmentRow } from '../types/installment.js';
+import type { Installment, InstallmentRow, InstallmentWithStatusRow } from '../types/installment.js';
 import type { PlannedInstallment } from '../utils/installmentCalculator.js';
+
+// US19: estado derivado de una cuota (Modelo de datos). PAGADA si tiene un pago vigente (sin anular);
+// VENCIDA si no lo tiene y hoy es posterior al vencimiento; PENDIENTE en otro caso.
+// Requiere la tabla Cuota con el alias "c" y el parámetro @hoy (AAAA-MM-DD). US20 la reutiliza para contar.
+export const INSTALLMENT_STATUS_SQL = `
+    CASE
+        WHEN EXISTS (
+            SELECT 1 FROM Pago pg
+            WHERE pg.cuotaId = c.id AND pg.fechaAnulacion IS NULL
+        ) THEN 'PAGADA'
+        WHEN @hoy > c.fechaVencimiento THEN 'VENCIDA'
+        ELSE 'PENDIENTE'
+    END`;
+
+function mapRowToInstallment(row: InstallmentWithStatusRow): Installment {
+    return {
+        id: row.id,
+        operacionId: row.operacionId,
+        numeroCuota: row.numeroCuota,
+        fechaVencimiento: row.fechaVencimiento,
+        importe: row.importe,
+        estado: row.estado,
+    };
+}
 
 export const installmentModel = {
     insertMany(operacionId: number, cuotas: readonly PlannedInstallment[]): void {
@@ -66,5 +90,23 @@ export const installmentModel = {
     `);
         const row = stmt.get(operacionId) as { cantidad: number };
         return row.cantidad;
+    },
+
+    // US19: cuotas de una operación con su estado calculado para la fecha "hoy"
+    findByOperationIdWithStatus(operacionId: number, hoy: string): Installment[] {
+        const stmt = db.prepare(`
+      SELECT
+        c.id,
+        c.operacionId,
+        c.numeroCuota,
+        c.fechaVencimiento,
+        c.importe,
+        ${INSTALLMENT_STATUS_SQL} AS estado
+      FROM Cuota c
+      WHERE c.operacionId = @operacionId
+      ORDER BY c.numeroCuota ASC
+    `);
+        const rows = stmt.all({ operacionId, hoy }) as InstallmentWithStatusRow[];
+        return rows.map(mapRowToInstallment);
     },
 };

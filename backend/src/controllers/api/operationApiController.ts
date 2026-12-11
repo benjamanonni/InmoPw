@@ -4,6 +4,7 @@ import {
     type CreateOperationInput,
 } from '../../services/operationService.js';
 import { BadRequestError } from '../../utils/httpErrors.js';
+import { operationQueryService } from '../../services/operationQueryService.js';
 import { normalizeId } from '../../utils/normalizeId.js';
 
 const CAMPOS_PERMITIDOS_ALTA: readonly string[] = ['propiedadId', 'clienteId'];
@@ -56,5 +57,16 @@ export const operationApiController = {
         const id = normalizeId(req.params.id);
         const cerrada = operationService.closeRental(id);
         res.status(200).json(cerrada);
+    },
+
+    // US19: listado de operaciones para el ADMIN
+    list(_req: Request, res: Response): void {
+        res.json(operationQueryService.listOperations());
+    },
+
+    // US19: detalle de una operación con cuotas (estado calculado) y pagos
+    getById(req: Request<{ id: string }>, res: Response): void {
+        const id = normalizeId(req.params.id);
+        res.json(operationQueryService.getOperationDetail(id));
     },
 };
