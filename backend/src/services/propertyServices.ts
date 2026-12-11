@@ -1,5 +1,6 @@
 import db from '../config/database.js';
 import { propertyModel } from '../models/propertyModel.js';
+import { operationModel } from '../models/operationModel.js';
 import type {
     Property,
     PropertyCreateInput,
@@ -97,18 +98,36 @@ export const propertyService = {
             if (!actual.activo) {
                 throw new ConflictError('La propiedad está dada de baja y no se puede editar.');
             }
-            if (actual.estado !== 'DISPONIBLE') {
+            const tieneOperacionAbierta = operationModel.hasOpenForProperty(id);
+            if (actual.estado !== 'DISPONIBLE' || tieneOperacionAbierta) {
                 const cambiaAlgoBloqueado =
                     datos.precio !== actual.precio ||
                     datos.tipoOperacion !== actual.tipoOperacion ||
                     datos.destacada !== actual.destacada;
                 if (cambiaAlgoBloqueado) {
+                    const motivo = tieneOperacionAbierta
+                        ? 'tiene una operación abierta'
+                        : `está ${actual.estado.toLowerCase()}`;
                     throw new ConflictError(
-                        `La propiedad está ${actual.estado.toLowerCase()}: no se puede cambiar el precio, la modalidad ni el destacado.`
+                        `La propiedad ${motivo}: no se puede cambiar el precio, la modalidad ni el destacado.`
                     );
                 }
             }
-            // PENDIENTE (US17, Juanma): con historial de operaciones, tipo, localidad, dirección, superficies, dormitorios y baños no cambian
+            if (operationModel.hasAnyForProperty(id)) {
+                const cambiaIdentidadFisica =
+                    datos.tipoPropiedadId !== actual.tipoPropiedad.id ||
+                    datos.localidad !== actual.localidad ||
+                    datos.direccion !== actual.direccion ||
+                    datos.superficieTotal !== actual.superficieTotal ||
+                    datos.superficieCubierta !== actual.superficieCubierta ||
+                    datos.dormitorios !== actual.dormitorios ||
+                    datos.banos !== actual.banos;
+                if (cambiaIdentidadFisica) {
+                    throw new ConflictError(
+                        'La propiedad tiene historial de operaciones: no se puede cambiar el tipo, la localidad, la dirección, las superficies, los dormitorios ni los baños.'
+                    );
+                }
+            }
             if (datos.destacada && actual.estado === 'DISPONIBLE') {
                 const otrasDestacadas = propertyModel.countPublicFeatured() - (actual.destacada ? 1 : 0);
                 verificarLugarParaDestacar(otrasDestacadas);
@@ -131,11 +150,9 @@ export const propertyService = {
             if (!actual.activo) {
                 return;
             }
-            // ALQUILADA siempre tiene operación abierta; VENDIDA puede tenerla.
-            // PENDIENTE (US17, Juanma): con su consulta, permitir la baja de una vendida sin operación abierta
-            if (actual.estado !== 'DISPONIBLE') {
+            if (operationModel.hasOpenForProperty(id)) {
                 throw new ConflictError(
-                    `La propiedad está ${actual.estado.toLowerCase()} y puede tener una operación abierta: no se puede dar de baja.`
+                    'La propiedad tiene una operación abierta: no se puede dar de baja.'
                 );
             }
             propertyModel.deactivate(id);
