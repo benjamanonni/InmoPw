@@ -305,4 +305,34 @@ export const propertyModel = {
         stmt.run(id);
     },
 
+    // US17: transición condicionada al registrar una venta o alquiler (también quita destacada)
+    markAsOperated(
+        id: number,
+        tipoOperacionEsperado: OperationType,
+        nuevoEstado: 'VENDIDA' | 'ALQUILADA'
+    ): boolean {
+        const stmt = db.prepare(`
+      UPDATE Propiedad
+      SET estado = ?, destacada = 0
+      WHERE id = ?
+        AND activo = 1
+        AND estado = 'DISPONIBLE'
+        AND tipoOperacion = ?
+    `);
+        const resultado = stmt.run(nuevoEstado, id, tipoOperacionEsperado);
+        return resultado.changes === 1;
+    },
+
+    // US17: transición condicionada al cerrar manualmente un alquiler (no restaura destacada)
+    markRentalAsAvailable(id: number): boolean {
+        const stmt = db.prepare(`
+      UPDATE Propiedad
+      SET estado = 'DISPONIBLE'
+      WHERE id = ?
+        AND estado = 'ALQUILADA'
+    `);
+        const resultado = stmt.run(id);
+        return resultado.changes === 1;
+    },
+
 };
