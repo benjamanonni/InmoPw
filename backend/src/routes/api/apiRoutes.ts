@@ -7,6 +7,7 @@ import paymentApiRoutes, {
     installmentPaymentApiRoutes,
 } from "./paymentApiRoutes.js";
 import clientPortalApiRoutes from "./clientPortalApiRoutes.js";
+import statsApiRoutes from "./statsApiRoutes.js";
 
 const router = Router();
 
@@ -17,5 +18,6 @@ router.use("/operations", operationApiRoutes);
 router.use("/installments", installmentPaymentApiRoutes);
 router.use("/payments", paymentApiRoutes);
 router.use("/me", clientPortalApiRoutes);
+router.use("/stats", statsApiRoutes);
 
 export default router;
