@@ -21,4 +21,8 @@ router.use(requirePasswordChanged);
 router.post('/', requireJson, operationApiController.create);
 router.post('/:id/close', operationApiController.close);
 
+// US19: consultas privadas del ADMIN
+router.get('/', operationApiController.list);
+router.get('/:id', operationApiController.getById);
+
 export default router;
