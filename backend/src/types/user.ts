@@ -32,3 +32,12 @@ export interface ClientReference {
     nombre: string;
     apellido: string;
 }
+export interface ClientCreateInput {
+    nombre: string;
+    apellido: string;
+    email: string;
+}
+export interface ClientCreateResult {
+    user: UserSummary;
+    temporaryPassword: string;
+}
