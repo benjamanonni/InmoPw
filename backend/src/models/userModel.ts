@@ -1,5 +1,5 @@
 import db from '../config/database.js';
-import type { UserRow, UserSummary } from '../types/user.js';
+import type { UserRow, UserSummary, ClientCreateInput } from '../types/user.js';
 
 interface AdminCreateInput {
     nombre: string;
@@ -7,6 +7,10 @@ interface AdminCreateInput {
     email: string;
     contrasenaHash: string;
 }
+interface ClientInsertInput extends ClientCreateInput {
+    contrasenaHash: string;
+}
+
 export function mapRowToUserSummary(row: UserRow): UserSummary {
     return {
         id: row.id,
