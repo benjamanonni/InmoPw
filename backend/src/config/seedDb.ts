@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import db from './database.js';
+import { initializePropertyTypes } from './propertyTypes.js';
 
 const MIN_SCHEMA_VERSION = 2;
 
@@ -28,6 +29,7 @@ export function seedCatalogDatabase(): void {
     const seedSql = fs.readFileSync(seedPath, 'utf-8');
 
     const runSeed = db.transaction(() => {
+        initializePropertyTypes();
         db.exec(seedSql);
     });
 

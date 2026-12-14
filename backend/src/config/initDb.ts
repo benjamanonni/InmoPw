@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import db from './database.js';
+import { initializePropertyTypes } from './propertyTypes.js';
 
 const TARGET_SCHEMA_VERSION = 2;
 
@@ -139,6 +140,7 @@ export function initializeDatabase(): void {
 
     if (currentVersion === TARGET_SCHEMA_VERSION) {
         verifyS2SchemaAndIntegrity();
+        initializePropertyTypes();
         console.log(
             `Esquema SQLite v${TARGET_SCHEMA_VERSION} ya actualizado y verificado (foreign_keys = ON).`
         );
@@ -155,6 +157,7 @@ export function initializeDatabase(): void {
     const migrateToV2 = db.transaction(() => {
         db.exec(schemaSql);
         verifyS2SchemaAndIntegrity();
+        initializePropertyTypes();
         db.pragma(`user_version = ${TARGET_SCHEMA_VERSION}`);
     });
 
@@ -169,7 +172,7 @@ export function initializeDatabase(): void {
         );
     } else {
         console.log(
-            `Base de datos nueva inicializada en esquema v${TARGET_SCHEMA_VERSION} (sin seed automático).`
+            `Base de datos nueva inicializada en esquema v${TARGET_SCHEMA_VERSION} (sin propiedades de demostración).`
         );
     }
 }

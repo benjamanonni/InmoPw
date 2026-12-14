@@ -3,14 +3,6 @@
 
 PRAGMA foreign_keys = ON;
 
--- 1. Tipos fijos de propiedad (no editables por administrador)
-INSERT OR IGNORE INTO TipoPropiedad (id, nombre) VALUES
-  (1, 'Casa'),
-  (2, 'Departamento'),
-  (3, 'Oficina'),
-  (4, 'Terreno');
-
--- 2. Propiedades ficticias de prueba
 -- Precios almacenados en centavos de ARS (ej: $125.000.000 = 12500000000).
 INSERT INTO Propiedad (
   tipoPropiedadId,
