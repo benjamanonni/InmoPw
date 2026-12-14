@@ -87,5 +87,51 @@ updateCredentials(
     const resultado = stmt.run(nuevoHash, id, versionAnterior);
 
     return resultado.changes === 1;
-}
+},
+findClientById(id: number): UserRow | null {
+    const stmt = db.prepare(`
+        SELECT * FROM Usuario
+        WHERE id = ? AND rol = 'CLIENTE'
+    `);
+
+    const row = stmt.get(id) as UserRow | undefined;
+
+    return row ?? null;
+},
+listClients(): UserRow[] {
+    const stmt = db.prepare(`
+        SELECT * FROM Usuario
+        WHERE rol = 'CLIENTE'
+        ORDER BY id DESC
+    `);
+
+    return stmt.all() as UserRow[];
+},
+insertClient(datos: ClientInsertInput): number {
+
+    const stmt = db.prepare(`
+        INSERT INTO Usuario (
+            nombre,
+            apellido,
+            email,
+            contrasenaHash,
+            rol,
+            requiereCambioContrasena,
+            versionCredencial
+        )
+        VALUES (
+            @nombre,
+            @apellido,
+            @email,
+            @contrasenaHash,
+            'CLIENTE',
+            1,
+            1
+        )
+    `);
+
+    const resultado = stmt.run(datos);
+
+    return Number(resultado.lastInsertRowid);
+},
 }
