@@ -15,6 +15,7 @@ import PortalOperationsPage from '../features/portal/PortalOperationsPage';
 import PortalOperationDetailPage from '../features/portal/PortalOperationDetailPage';
 import AdminLayout from '../layouts/AdminLayout';
 import ClientLayout from '../layouts/ClientLayout';
+import NotFoundPage from './NotFoundPage';
 
 export const router = createBrowserRouter([
   {
@@ -57,4 +58,8 @@ export const router = createBrowserRouter([
       { path: 'operations/:id', element: <PortalOperationDetailPage /> },
     ],
   },
+  {
+    path: '*',
+    element: <NotFoundPage />
+}
 ], { basename: import.meta.env.BASE_URL });
