@@ -1,13 +1,11 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../features/auth/AuthContext';
+import { useAuth } from '../features/auth/useAuth';
 import type { UserRole } from '../features/auth/types';
-const { user } = useAuth();
-export default function ProtectedRoute(
-    { role }: { role: UserRole }
-) {
-    const { user } = useAuth();
 
-    if (!user) {
+export default function ProtectedRoute({ role }: { role: UserRole }) {
+    const { user, token } = useAuth();
+
+    if (!user || !token) {
         return <Navigate to="/login" replace />;
     }
 

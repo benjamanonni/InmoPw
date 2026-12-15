@@ -13,7 +13,7 @@ export interface RequestOptions {
 }
 
 let tokenProvider: TokenProvider = () => null;
-type AuthErrorHandler = (error: ApiError) => void;
+type AuthErrorHandler = (error: ApiError, requestToken: string, path: string) => void;
 let authErrorHandler: AuthErrorHandler = () => {};
 
 export function setAuthErrorHandler(handler: AuthErrorHandler): void {
@@ -51,11 +51,9 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   if (body !== undefined) {
     headers.set('Content-Type', 'application/json');
   }
-  if (auth) {
-    const token = tokenProvider();
-    if (token) {
-      headers.set('Authorization', `Bearer ${token}`);
-    }
+  const requestToken = auth ? tokenProvider() : null;
+  if (requestToken) {
+    headers.set('Authorization', `Bearer ${requestToken}`);
   }
 
   let response: Response;
@@ -74,7 +72,11 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
 
   if (!response.ok) {
-    throw await crearApiError(response);
+    const error = await crearApiError(response);
+    if (requestToken && (error.status === 401 || error.status === 403)) {
+      authErrorHandler(error, requestToken, path);
+    }
+    throw error;
   }
   if (response.status === 204) {
     return undefined as T;

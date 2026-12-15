@@ -38,31 +38,39 @@ export const router = createBrowserRouter([
   {
     element: <ProtectedRoute role="ADMIN" />,
     children: [
-        {
-            path: '/admin',
-            element: <AdminLayout />,
-            children: [
-                { index: true, element: <DashboardPage /> },
-                // Conservá todas las rutas administrativas existentes
-            ],
-        },
+      {
+        path: '/admin',
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <DashboardPage /> },
+          { path: 'properties', element: <PropertiesPage /> },
+          { path: 'properties/new', element: <NewPropertyPage /> },
+          { path: 'properties/:id', element: <EditPropertyPage /> },
+          { path: 'clients', element: <ClientsPage /> },
+          { path: 'clients/new', element: <NewClientPage /> },
+          { path: 'clients/:id', element: <ClientDetailPage /> },
+          { path: 'operations', element: <OperationsPage /> },
+          { path: 'operations/new', element: <NewOperationPage /> },
+          { path: 'operations/:id', element: <OperationDetailPage /> },
+        ],
+      },
     ],
-},
-{
+  },
+  {
     element: <ProtectedRoute role="CLIENTE" />,
     children: [
-        {
-            path: '/client',
-            element: <ClientLayout />,
-            children: [
-                { index: true, element: <PortalOperationsPage /> },
-                { path: 'operations/:id', element: <PortalOperationDetailPage /> },
-            ],
-        },
+      {
+        path: '/client',
+        element: <ClientLayout />,
+        children: [
+          { index: true, element: <PortalOperationsPage /> },
+          { path: 'operations/:id', element: <PortalOperationDetailPage /> },
+        ],
+      },
     ],
-},
+  },
   {
     path: '*',
-    element: <NotFoundPage />
-}
+    element: <NotFoundPage />,
+  }
 ], { basename: import.meta.env.BASE_URL });
