@@ -1,6 +1,6 @@
 # Umbral Inmobiliaria
 
-Proyecto universitario de Programación Web. El catálogo público del Sprint 1 usa EJS y el Sprint 2 incorpora una API REST para administrar propiedades, clientes, operaciones, pagos y estadísticas. El backend usa Express 5, TypeScript y SQLite con `better-sqlite3`, organizado en rutas, controladores, servicios y modelos. `frontend/` queda reservado para React en el Sprint 3.
+Proyecto universitario de Programación Web. El catálogo público del Sprint 1 usa EJS y el Sprint 2 incorpora una API REST para administrar propiedades, clientes, operaciones, pagos y estadísticas. El backend usa Express 5, TypeScript y SQLite con `better-sqlite3`, organizado en rutas, controladores, servicios y modelos. El Sprint 3 incorpora en `frontend/` la SPA en React 19, Vite 8 y TypeScript 7 para el panel administrativo (`ADMIN`) y el portal privado de clientes (`CLIENTE`).
 
 ## Instalación local
 
@@ -62,3 +62,31 @@ Las rutas de la tabla son relativas a `/api`.
 | Estadísticas | `GET /stats` | ADMIN |
 
 El alta de cliente devuelve `{ user, temporaryPassword }`. Guardá la contraseña temporal solo el tiempo necesario para entregársela al cliente. Los importes de la API están en centavos enteros. En una venta, el monto acordado se reparte en 12 cuotas. En un alquiler, el monto acordado es mensual y se repite en 24 cuotas. Las fechas comerciales se expresan en `YYYY-MM-DD` y el primer vencimiento cae el día 10 del mes siguiente al alta.
+
+## Frontend (Sprint 3)
+
+La SPA de administración y portal de clientes vive en `frontend/` (React 19 + Vite 8 + TypeScript 7) y corre en el puerto fijo `http://localhost:5173` (`strictPort: true`), alineado con `CORS_ORIGIN` del backend.
+
+Desde la raíz del repositorio (clon limpio), en PowerShell:
+
+```powershell
+cd frontend
+npm ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+npm run dev
+```
+
+| Variable | Valor local por defecto | Notas |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | `http://localhost:3000/api` | URL base de la API REST (sin barra final). Las variables `VITE_*` son públicas en el bundle y **no admiten secretos**. |
+
+Comandos de verificación y build (dentro de `frontend/`):
+
+```powershell
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
+```
+
+Más detalles en [frontend/README.md](frontend/README.md).
