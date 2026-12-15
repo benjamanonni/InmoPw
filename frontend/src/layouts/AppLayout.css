@@ -1,0 +1,68 @@
+.app-layout {
+  --alto-header: 64px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.app-layout__saltar {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 40;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-oliva);
+  font-weight: 600;
+}
+
+.app-layout__saltar:focus {
+  top: 8px;
+}
+
+.app-layout__fondo {
+  position: fixed;
+  top: var(--alto-header);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  background-color: rgb(39 40 38 / 0.5);
+}
+
+.app-layout__contenido {
+  min-width: 0;
+  padding: 24px 16px;
+}
+
+.app-layout__contenido:focus {
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .app-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "menu contenido";
+  }
+
+  .app-layout > header {
+    grid-area: header;
+  }
+
+  .app-layout > nav {
+    grid-area: menu;
+  }
+
+  .app-layout > main {
+    grid-area: contenido;
+    padding: 40px;
+  }
+
+  .app-layout__fondo {
+    display: none;
+  }
+}

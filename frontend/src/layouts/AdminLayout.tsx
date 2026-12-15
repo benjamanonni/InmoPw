@@ -1,19 +1,13 @@
-import { Link, Outlet } from 'react-router-dom';
-import { useAuth } from '../features/auth/useAuth';
+import AppLayout from './AppLayout';
+import type { NavItem } from '../components/Sidebar';
+
+const MENU_ADMIN: NavItem[] = [
+  { to: '/admin', label: 'Panel', end: true },
+  { to: '/admin/properties', label: 'Propiedades' },
+  { to: '/admin/clients', label: 'Clientes' },
+  { to: '/admin/operations', label: 'Operaciones' },
+];
 
 export default function AdminLayout() {
-    const { logout } = useAuth();
-    return (
-        <>
-            <nav aria-label="Administración">
-                <Link to="/">Inicio</Link>{' '}
-                <Link to=".">Panel</Link>{' '}
-                <Link to="properties">Propiedades</Link>{' '}
-                <Link to="clients">Clientes</Link>{' '}
-                <Link to="operations">Operaciones</Link>{' '}
-                <button type="button" onClick={logout}>Cerrar sesión</button>
-            </nav>
-            <Outlet />
-        </>
-    );
+  return <AppLayout area="Administración" inicio="/admin" menu={MENU_ADMIN} />;
 }

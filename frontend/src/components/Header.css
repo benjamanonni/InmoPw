@@ -1,0 +1,127 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--alto-header, 64px);
+  padding: 0 16px;
+  background-color: var(--color-oliva);
+  color: var(--color-blanco);
+}
+
+.header :focus-visible {
+  outline-color: var(--color-blanco);
+}
+
+.header__menu {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 22px;
+  color: var(--color-blanco);
+  cursor: pointer;
+}
+
+.header__logo {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  line-height: 1.1;
+  color: var(--color-blanco);
+  text-decoration: none;
+}
+
+.header__logo-nombre {
+  font-family: var(--font-titulos);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.header__logo-bajada {
+  font-family: var(--font-titulos);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+}
+
+.header__sesion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.header__quien {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.header__usuario {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header__area {
+  font-size: 12px;
+  color: var(--color-arena);
+}
+
+.header__salir {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-blanco);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.header__salir:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.header__salir-largo {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .header__quien {
+    display: flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding: 0 40px;
+  }
+
+  .header__menu {
+    display: none;
+  }
+
+  .header__salir-corto {
+    display: none;
+  }
+
+  .header__salir-largo {
+    display: inline;
+  }
+}

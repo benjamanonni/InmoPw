@@ -1,16 +1,8 @@
-import { Link, Outlet } from 'react-router-dom';
-import { useAuth } from '../features/auth/useAuth';
+import AppLayout from './AppLayout';
+import type { NavItem } from '../components/Sidebar';
+
+const MENU_CLIENTE: NavItem[] = [{ to: '/client', label: 'Mis operaciones' }];
 
 export default function ClientLayout() {
-    const { logout } = useAuth();
-    return (
-        <>
-            <nav aria-label="Portal de clientes">
-                <Link to="/">Inicio</Link>{' '}
-                <Link to=".">Mis operaciones</Link>{' '}
-                <button type="button" onClick={logout}>Cerrar sesión</button>
-            </nav>
-            <Outlet />
-        </>
-    );
+  return <AppLayout area="Mi portal" inicio="/client" menu={MENU_CLIENTE} />;
 }
