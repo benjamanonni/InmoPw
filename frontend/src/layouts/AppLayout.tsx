@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from '../components/Header';
 import Sidebar, { type NavItem } from '../components/Sidebar';
+import { useAuth } from '../features/auth/useAuth';
 import './AppLayout.css';
 
 const MENU_ID = 'menu-principal';
@@ -14,6 +15,8 @@ interface AppLayoutProps {
 }
 
 export default function AppLayout({ area, inicio, menu }: AppLayoutProps) {
+  const { user, logout } = useAuth();
+  const nombreUsuario = user ? `${user.nombre} ${user.apellido}` : '';
   const [menuAbierto, setMenuAbierto] = useState(false);
   const botonMenuRef = useRef<HTMLButtonElement>(null);
   const contenidoRef = useRef<HTMLElement>(null);
@@ -49,6 +52,8 @@ export default function AppLayout({ area, inicio, menu }: AppLayoutProps) {
         menuAbierto={menuAbierto}
         onToggleMenu={() => setMenuAbierto((abierto) => !abierto)}
         botonMenuRef={botonMenuRef}
+        usuario={nombreUsuario}
+        onCerrarSesion={logout}
       />
       {menuAbierto && <div className="app-layout__fondo" aria-hidden="true" onClick={() => setMenuAbierto(false)} />}
       <Sidebar id={MENU_ID} label={`Menú de ${area}`} items={menu} abierto={menuAbierto} onNavigate={cerrarAlNavegar} />
