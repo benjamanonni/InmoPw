@@ -1,0 +1,110 @@
+.clients {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.clients__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--color-oliva);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-oliva);
+    color: var(--color-blanco);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.clients__button:hover:not(:disabled) {
+    background-color: var(--color-oliva-oscuro);
+}
+
+.clients__button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.clients__field {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0;
+    max-width: 560px;
+}
+
+.clients__field label,
+.clients__detail dt {
+    font-weight: 600;
+}
+
+.clients__field input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--color-piedra);
+    border-radius: var(--radius-sm);
+    color: var(--color-carbon);
+    background-color: var(--color-blanco);
+}
+
+.clients__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.clients__card,
+.clients__form {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--color-arena);
+    border-radius: var(--radius-md);
+    background-color: var(--color-blanco);
+}
+
+.clients__card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.clients__card p {
+    margin: 8px 0;
+}
+
+.clients__form,
+.clients__detail,
+.clients__credential {
+    max-width: 640px;
+}
+
+.clients__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.clients__error {
+    color: var(--color-error);
+}
+
+.clients__detail {
+    margin-top: 20px;
+}
+
+.clients__detail dd {
+    margin: 0 0 12px;
+}
+
+.clients__password {
+    padding: 12px;
+    background-color: var(--color-marfil);
+    border-radius: var(--radius-sm);
+    font-size: 1.125rem;
+    user-select: all;
+}
