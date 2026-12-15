@@ -13,6 +13,12 @@ export interface RequestOptions {
 }
 
 let tokenProvider: TokenProvider = () => null;
+type AuthErrorHandler = (error: ApiError) => void;
+let authErrorHandler: AuthErrorHandler = () => {};
+
+export function setAuthErrorHandler(handler: AuthErrorHandler): void {
+    authErrorHandler = handler;
+}
 
 export function setTokenProvider(provider: TokenProvider): void {
   tokenProvider = provider;
