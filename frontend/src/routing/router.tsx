@@ -16,6 +16,7 @@ import PortalOperationDetailPage from '../features/portal/PortalOperationDetailP
 import AdminLayout from '../layouts/AdminLayout';
 import ClientLayout from '../layouts/ClientLayout';
 import NotFoundPage from './NotFoundPage';
+import ProtectedRoute from './ProtectedRoute';
 
 export const router = createBrowserRouter([
   {
@@ -35,31 +36,41 @@ export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   { path: '/change-password', element: <ChangePasswordPage /> },
   {
-    path: '/admin',
-    element: <AdminLayout />,
+    element: <ProtectedRoute role="ADMIN" />,
     children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'properties', element: <PropertiesPage /> },
-      { path: 'properties/new', element: <NewPropertyPage /> },
-      { path: 'properties/:id', element: <EditPropertyPage /> },
-      { path: 'clients', element: <ClientsPage /> },
-      { path: 'clients/new', element: <NewClientPage /> },
-      { path: 'clients/:id', element: <ClientDetailPage /> },
-      { path: 'operations', element: <OperationsPage /> },
-      { path: 'operations/new', element: <NewOperationPage /> },
-      { path: 'operations/:id', element: <OperationDetailPage /> },
+      {
+        path: '/admin',
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <DashboardPage /> },
+          { path: 'properties', element: <PropertiesPage /> },
+          { path: 'properties/new', element: <NewPropertyPage /> },
+          { path: 'properties/:id', element: <EditPropertyPage /> },
+          { path: 'clients', element: <ClientsPage /> },
+          { path: 'clients/new', element: <NewClientPage /> },
+          { path: 'clients/:id', element: <ClientDetailPage /> },
+          { path: 'operations', element: <OperationsPage /> },
+          { path: 'operations/new', element: <NewOperationPage /> },
+          { path: 'operations/:id', element: <OperationDetailPage /> },
+        ],
+      },
     ],
   },
   {
-    path: '/client',
-    element: <ClientLayout />,
+    element: <ProtectedRoute role="CLIENTE" />,
     children: [
-      { index: true, element: <PortalOperationsPage /> },
-      { path: 'operations/:id', element: <PortalOperationDetailPage /> },
+      {
+        path: '/client',
+        element: <ClientLayout />,
+        children: [
+          { index: true, element: <PortalOperationsPage /> },
+          { path: 'operations/:id', element: <PortalOperationDetailPage /> },
+        ],
+      },
     ],
   },
   {
     path: '*',
-    element: <NotFoundPage />
-}
+    element: <NotFoundPage />,
+  }
 ], { basename: import.meta.env.BASE_URL });
