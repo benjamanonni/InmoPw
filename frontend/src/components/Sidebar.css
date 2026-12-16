@@ -45,6 +45,16 @@
   font-weight: 600;
 }
 
+.sidebar__sitio {
+  display: block;
+  margin-top: 16px;
+  padding: 16px 16px 0;
+  border-top: 1px solid var(--color-arena);
+  font-weight: 500;
+  color: var(--color-oliva);
+  text-underline-offset: 4px;
+}
+
 @media (min-width: 768px) {
   .sidebar,
   .sidebar--abierto {

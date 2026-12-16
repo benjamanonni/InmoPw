@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { SITIO_PUBLICO_URL } from '../config/env';
 import './Sidebar.css';
 
 export interface NavItem {
@@ -32,6 +33,9 @@ export default function Sidebar({ id, label, items, abierto, onNavigate }: Sideb
           </li>
         ))}
       </ul>
+      <a href={SITIO_PUBLICO_URL} className="sidebar__sitio">
+        Ver sitio público
+      </a>
     </nav>
   );
 }
