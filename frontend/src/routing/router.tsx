@@ -1,4 +1,4 @@
-import { createBrowserRouter, Link } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import LoginPage from '../features/auth/LoginPage';
 import ChangePasswordPage from '../features/auth/ChangePasswordPage';
 import DashboardPage from '../features/dashboard/DashboardPage';
@@ -19,20 +19,7 @@ import NotFoundPage from './NotFoundPage';
 import ProtectedRoute from './ProtectedRoute';
 
 export const router = createBrowserRouter([
-  {
-    path: '/',
-    element: (
-      <main>
-        <h1>Umbral Inmobiliaria</h1>
-        <nav aria-label="Accesos">
-          <Link to="login">Iniciar sesión</Link>{' '}
-          <Link to="change-password">Cambiar contraseña</Link>{' '}
-          <Link to="admin">Administración</Link>{' '}
-          <Link to="client">Portal de clientes</Link>
-        </nav>
-      </main>
-    ),
-  },
+  { path: '/', element: <Navigate to="/login" replace /> },
   { path: '/login', element: <LoginPage /> },
   { path: '/change-password', element: <ChangePasswordPage /> },
   {

@@ -65,7 +65,7 @@ El alta de cliente devuelve `{ user, temporaryPassword }`. Guardá la contraseñ
 
 ## Frontend (Sprint 3)
 
-La SPA de administración y portal de clientes vive en `frontend/` (React 19 + Vite 8 + TypeScript 7) y corre en el puerto fijo `http://localhost:5173` (`strictPort: true`), alineado con `CORS_ORIGIN` del backend.
+La SPA de administración y portal de clientes vive en `frontend/` (React 19 + Vite 8 + TypeScript 7) y abre en `http://localhost:5173/app/` (puerto fijo con `strictPort: true`, alineado con `CORS_ORIGIN` del backend; la base `/app/` es la misma que en producción).
 
 Desde la raíz del repositorio (clon limpio), en PowerShell:
 
@@ -90,3 +90,34 @@ npm run preview
 ```
 
 Más detalles en [frontend/README.md](frontend/README.md).
+
+## Modo producción: un solo servidor
+
+En producción Express sirve todo desde un mismo puerto: el sitio público (EJS) en `/`, la API en `/api` y el panel React compilado en `/app`. No hace falta CORS porque la página y la API salen del mismo servidor. Con `backend/.env` ya configurado, desde la raíz, en PowerShell:
+
+```powershell
+cd frontend
+$env:VITE_API_BASE_URL = "/api"
+npm run build
+Remove-Item Env:VITE_API_BASE_URL
+cd ..\backend
+npm run build
+npm start
+```
+
+Abrí [el sitio](http://localhost:3000/) y entrá al panel con **Mi cuenta** o en `http://localhost:3000/app/`. Si recargás una pantalla del panel, Express devuelve la aplicación y React Router dibuja la ruta; la sesión vive en memoria, así que al recargar hay que iniciar sesión otra vez.
+
+`VITE_API_BASE_URL` se fija al compilar: Vite la escribe dentro del bundle y tiene prioridad sobre `frontend/.env`. En Git Bash anteponé `MSYS_NO_PATHCONV=1` (`MSYS_NO_PATHCONV=1 VITE_API_BASE_URL=/api npm run build`); sin eso, Git Bash convierte `/api` en una ruta de Windows y el panel no encuentra la API.
+
+Sin `frontend/dist`, `/app` responde 404 y el resto del sitio funciona igual.
+
+## Demo del flujo completo
+
+Con una base de prueba (otro `DB_PATH`) preparada con `npm run db:init`, `npm run db:seed` y `npm run db:init-admin`:
+
+1. Entrá con el administrador inicial: el sistema pide cambiar la contraseña y volver a iniciar sesión.
+2. En **Clientes → Nuevo cliente**, creá un cliente y copiá la contraseña temporal, que se muestra una sola vez.
+3. En **Operaciones → Nueva operación**, elegí una propiedad disponible y el cliente. Una venta genera 12 cuotas y un alquiler, 24.
+4. En el detalle de la operación, usá **Registrar pago** en una cuota y, si querés, **Anular pago** con un motivo.
+5. Cerrá sesión y entrá con el cliente y su contraseña temporal: la cambia y ve solo sus operaciones, cuotas y pagos vigentes.
+6. En el sitio público, la propiedad vendida o alquilada ya no aparece en el catálogo.

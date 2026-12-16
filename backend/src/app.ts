@@ -15,6 +15,7 @@ import 'dotenv/config';
 import cors from "cors";
 //import api routes
 import apiRoutes from "./routes/api/apiRoutes.js"
+import spa from "./middlewares/spa.js";
 const corsOrigin = process.env.CORS_ORIGIN?.trim() || 'http://localhost:5173';
 const app = express();
 app.set("view engine", "ejs");
@@ -40,6 +41,7 @@ app.use("/api", express.json({
     limit: "100kb"
 }));
 app.use("/api",apiRoutes);
+app.use("/app", spa);
 app.use(notFound);
 app.use(errorHandler);
 export default app

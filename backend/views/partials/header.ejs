@@ -22,6 +22,9 @@
             <a href="<%= link.href %>" class="header__link" <%- link.activo ? 'aria-current="page"' : '' %>><%= link.texto %></a>
           </li>
         <% }) %>
+        <li class="header__item-cuenta">
+          <a href="/app/login" class="header__cuenta">Mi cuenta</a>
+        </li>
       </ul>
     </nav>
   </div>
