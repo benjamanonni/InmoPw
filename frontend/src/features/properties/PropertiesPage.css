@@ -1,0 +1,504 @@
+.properties {
+  min-width: 0;
+}
+
+.properties__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.properties__encabezado h1 {
+  margin: 0;
+}
+
+.properties__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-oliva);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-oliva);
+  color: var(--color-blanco);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.properties__boton:hover {
+  background-color: var(--color-oliva-oscuro);
+}
+
+.properties__error {
+  color: var(--color-error);
+}
+
+/* Edición: link para volver, aviso de éxito, resumen de la propiedad y nota de dada de baja. */
+.properties__volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-oliva);
+  font-weight: 600;
+}
+
+.properties__aviso {
+  max-width: 760px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-exito);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-exito);
+  font-weight: 600;
+}
+
+.properties__resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.properties__resumen-titulo {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.properties__nota {
+  max-width: 760px;
+  padding: 16px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+/* Error al cargar la edición, con el botón "Volver a intentar" debajo. */
+.properties__error-carga {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.properties__error-carga .properties__error {
+  margin: 0;
+}
+
+/* Baja lógica (Paso 9): caja aparte, debajo del formulario, con un botón de acción peligrosa (borde y texto rojo de error). */
+.properties__baja {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.properties__baja h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.properties__baja p {
+  margin: 0;
+}
+
+.properties__boton-peligro {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-error);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.properties__boton-peligro:hover:not(:disabled) {
+  background-color: var(--color-error);
+  color: var(--color-blanco);
+}
+
+.properties__boton-peligro:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Filtros: uno debajo del otro en el celular; buscador arriba y selectores en dos columnas desde 768 px; los tres en fila desde 1024 px. */
+.properties__filtros {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.properties__campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.properties__campo label {
+  font-weight: 600;
+}
+
+.properties__campo input,
+.properties__campo select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-piedra);
+  border-radius: var(--radius-sm);
+  color: var(--color-carbon);
+  background-color: var(--color-blanco);
+}
+
+.properties__resultado {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.properties__sin-resultados {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.properties__sin-resultados p {
+  margin: 0;
+}
+
+.properties__boton-secundario {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-oliva);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-oliva);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.properties__boton-secundario:hover {
+  background-color: var(--color-marfil);
+}
+
+@media (min-width: 768px) {
+  .properties__filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .properties__campo--busqueda {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .properties__filtros {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .properties__campo--busqueda {
+    grid-column: auto;
+  }
+}
+
+/* Celular y tablet: cada fila es una tarjeta. */
+.property-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.property-table thead {
+  display: none;
+}
+
+.property-table tbody {
+  display: grid;
+  gap: 16px;
+}
+
+.property-table tr {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.property-table td {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.property-table td[data-label]::before {
+  content: attr(data-label);
+  font-weight: 600;
+}
+
+.property-table .property-table__fila--baja {
+  background-color: var(--color-marfil);
+}
+
+.property-table__propiedad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.property-table__foto {
+  flex-shrink: 0;
+  width: 72px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background-color: var(--color-arena);
+}
+
+.property-table__titulo {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.property-table__detalle {
+  display: block;
+  font-size: 14px;
+  color: var(--color-carbon);
+}
+
+.property-table__estado {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--color-piedra);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.property-table__estados {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.property-table__estado--disponible {
+  border-color: var(--color-exito);
+  color: var(--color-exito);
+}
+
+.property-table__estado--vendida,
+.property-table__estado--alquilada {
+  background-color: var(--color-arena);
+}
+
+.property-table__estado--baja {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.property-table .property-table__accion {
+  justify-content: flex-end;
+}
+
+.property-table__accion a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-oliva);
+  font-weight: 600;
+}
+
+/* Desde 1024 px hay lugar para la tabla con columnas (con el menú lateral, el contenido mide unos 700 px). */
+@media (min-width: 1024px) {
+  .property-table thead {
+    display: table-header-group;
+  }
+
+  .property-table tbody {
+    display: table-row-group;
+  }
+
+  .property-table tr {
+    display: table-row;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-arena);
+    border-radius: 0;
+  }
+
+  .property-table th {
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--color-piedra);
+  }
+
+  .property-table td {
+    display: table-cell;
+    padding: 10px 12px;
+    vertical-align: middle;
+  }
+
+  .property-table td[data-label]::before {
+    content: none;
+  }
+
+  .property-table__estados {
+    justify-content: flex-start;
+  }
+
+  .property-table .property-table__accion {
+    text-align: right;
+  }
+}
+
+/* Formulario de alta y edición (PropertyForm): grupos en cajas blancas; una columna en el celular, dos desde 768 px. */
+.property-form {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+}
+
+.property-form__grupo {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.property-form__grupo legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.property-form__campo {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.property-form__campo label {
+  font-weight: 600;
+}
+
+.property-form__campo input,
+.property-form__campo select,
+.property-form__campo textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-piedra);
+  border-radius: var(--radius-sm);
+  color: var(--color-carbon);
+  background-color: var(--color-blanco);
+  font: inherit;
+}
+
+.property-form__campo textarea {
+  resize: vertical;
+}
+
+.property-form__campo [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.property-form__campo :disabled {
+  background-color: var(--color-marfil);
+  cursor: not-allowed;
+}
+
+.property-form__error {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.property-form__ayuda,
+.property-form__aviso {
+  margin: 0;
+  font-size: 14px;
+}
+
+.property-form__aviso {
+  color: var(--color-error);
+}
+
+.property-form__vista-previa {
+  width: 160px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background-color: var(--color-arena);
+}
+
+.property-form__casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.property-form__casilla input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-oliva);
+}
+
+.property-form__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.property-form__acciones a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-oliva);
+  font-weight: 600;
+}
+
+.properties__boton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@media (min-width: 768px) {
+  .property-form__grupo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .property-form__campo--ancho {
+    grid-column: 1 / -1;
+  }
+}
