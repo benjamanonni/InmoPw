@@ -1,0 +1,551 @@
+.operations {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.operations__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.operations__encabezado h1 {
+  margin: 0;
+}
+
+.operations__titulo-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.operations__volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--color-oliva);
+  font-weight: 600;
+}
+
+.operations__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-oliva);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-oliva);
+  color: var(--color-blanco);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.operations__boton:hover:not(:disabled) {
+  background-color: var(--color-oliva-oscuro);
+}
+
+.operations__boton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.operations__boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-oliva);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-oliva);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.operations__boton-secundario:hover:not(:disabled) {
+  background-color: var(--color-marfil);
+}
+
+.operations__boton-secundario:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.operations__boton-peligro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-error);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.operations__boton-peligro:hover:not(:disabled) {
+  background-color: var(--color-error);
+  color: var(--color-blanco);
+}
+
+.operations__boton-peligro:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.operations__error {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.operations__error-carga {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.operations__aviso {
+  max-width: 760px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-exito);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-exito);
+  font-weight: 600;
+}
+
+.operations__vacio,
+.operations__nota,
+.operations__card {
+  padding: 20px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.operations__vacio p,
+.operations__nota p {
+  margin: 0;
+}
+
+.operations__nota {
+  max-width: 760px;
+  display: grid;
+  gap: 12px;
+}
+
+.operations__requisitos {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.operations__card {
+  margin-bottom: 24px;
+}
+
+.operations__card h2,
+.operations__seccion h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.operations__seccion {
+  margin-bottom: 24px;
+}
+
+.operations__detalle-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+.operations__detalle-item {
+  min-width: 0;
+}
+
+.operations__detalle-item dt {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-oliva);
+}
+
+.operations__detalle-item dd {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.operations__detalle-sub {
+  font-size: 14px;
+  color: var(--color-carbon);
+}
+
+.operations__resumen-cuotas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--color-arena);
+  list-style: none;
+}
+
+/* Badges de estado comercial y estado de cuota */
+.operations__badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--color-piedra);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.operations__badge--abierta {
+  border-color: var(--color-exito);
+  color: var(--color-exito);
+}
+
+.operations__badge--cerrada {
+  background-color: var(--color-arena);
+  color: var(--color-carbon);
+}
+
+.operations__badge--cuota-pagada {
+  border-color: var(--color-exito);
+  color: var(--color-exito);
+  background-color: var(--color-blanco);
+}
+
+.operations__badge--cuota-pendiente {
+  border-color: var(--color-piedra);
+  color: var(--color-carbon);
+  background-color: var(--color-marfil);
+}
+
+.operations__badge--cuota-vencida {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  background-color: var(--color-blanco);
+}
+
+/* Tablas responsive (móvil: tarjetas con data-label; escritorio >= 1024px: tabla) */
+.operation-table,
+.installment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.operation-table thead,
+.installment-table thead {
+  display: none;
+}
+
+.operation-table tbody,
+.installment-table tbody {
+  display: grid;
+  gap: 16px;
+}
+
+.operation-table tr,
+.installment-table tr {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.operation-table .operation-table__fila--cerrada {
+  background-color: var(--color-marfil);
+}
+
+.operation-table td,
+.installment-table td {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.operation-table td[data-label]::before,
+.installment-table td[data-label]::before {
+  content: attr(data-label);
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.operation-table__celda-doble {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+  min-width: 0;
+}
+
+.operation-table__titulo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.operation-table__detalle {
+  font-size: 14px;
+  color: var(--color-carbon);
+}
+
+.operation-table__estado-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.operation-table .operation-table__accion,
+.installment-table .installment-table__acciones {
+  justify-content: flex-end;
+}
+
+.operation-table__accion a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-oliva);
+  font-weight: 600;
+}
+
+/* Formulario de alta */
+.operation-form {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+}
+
+.operation-form__grupo {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.operation-form__grupo legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.operation-form__campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.operation-form__campo label {
+  font-weight: 600;
+}
+
+.operation-form__campo select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-piedra);
+  border-radius: var(--radius-sm);
+  color: var(--color-carbon);
+  background-color: var(--color-blanco);
+  font: inherit;
+}
+
+.operation-form__campo select[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.operation-form__campo select:disabled {
+  background-color: var(--color-marfil);
+  cursor: not-allowed;
+}
+
+.operation-form__preview {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-marfil);
+}
+
+.operation-form__preview-titulo {
+  margin: 0;
+  font-weight: 600;
+}
+
+.operation-form__preview-lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.operation-form__preview-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.operation-form__preview-fila dt {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.operation-form__preview-fila dd {
+  margin: 0;
+}
+
+.operation-form__ayuda {
+  margin: 0;
+  font-size: 14px;
+}
+
+.operation-form__error {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.operation-form__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.operation-form__acciones a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-oliva);
+  font-weight: 600;
+}
+
+/* Cierre manual de alquiler */
+.operations__cierre {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+}
+
+.operations__cierre h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.operations__cierre p {
+  margin: 0;
+}
+
+.operations__confirmacion {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-marfil);
+}
+
+.operations__confirmacion-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .operations__detalle-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .operations__detalle-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .operation-table thead,
+  .installment-table thead {
+    display: table-header-group;
+  }
+
+  .operation-table tbody,
+  .installment-table tbody {
+    display: table-row-group;
+  }
+
+  .operation-table tr,
+  .installment-table tr {
+    display: table-row;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-arena);
+    border-radius: 0;
+  }
+
+  .operation-table th,
+  .installment-table th {
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--color-piedra);
+  }
+
+  .operation-table td,
+  .installment-table td {
+    display: table-cell;
+    padding: 10px 12px;
+    vertical-align: middle;
+  }
+
+  .operation-table td[data-label]::before,
+  .installment-table td[data-label]::before {
+    content: none;
+  }
+
+  .operation-table__celda-doble {
+    text-align: left;
+  }
+
+  .operation-table__estado-grupo {
+    justify-content: flex-start;
+  }
+
+  .operation-table .operation-table__accion,
+  .installment-table .installment-table__acciones {
+    text-align: right;
+  }
+}
