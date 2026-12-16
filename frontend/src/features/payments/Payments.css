@@ -1,0 +1,239 @@
+.payments-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.payments-panel__aviso-cerrada {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-blanco);
+  color: var(--color-carbon);
+  font-size: 14px;
+}
+
+.payment-action__btn {
+  white-space: nowrap;
+}
+
+.payment-action__cerrada {
+  font-size: 14px;
+  color: var(--color-carbon);
+  white-space: nowrap;
+}
+
+/* Historial de pagos dentro de la celda de cuota */
+.payment-history__vacio {
+  font-size: 14px;
+  color: var(--color-carbon);
+}
+
+.payment-history {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  min-width: 0;
+}
+
+.payment-history__item {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-marfil);
+  font-size: 13px;
+}
+
+.payment-history__item--vigente {
+  border-color: var(--color-exito);
+  background-color: var(--color-blanco);
+}
+
+.payment-history__item--anulado {
+  border-style: dashed;
+  border-color: var(--color-piedra);
+  background-color: var(--color-marfil);
+}
+
+.payment-history__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.payment-history__monto {
+  font-weight: 600;
+}
+
+.payment-history__fecha {
+  font-size: 13px;
+}
+
+.payment-history__meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-carbon);
+  overflow-wrap: anywhere;
+}
+
+.payment-history__auditoria {
+  display: grid;
+  gap: 2px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-arena);
+}
+
+.payment-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--color-piedra);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.payment-badge--vigente {
+  border-color: var(--color-exito);
+  color: var(--color-exito);
+  background-color: var(--color-blanco);
+}
+
+.payment-badge--anulado {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  background-color: var(--color-blanco);
+}
+
+/* Diálogos modales de registro y anulación */
+.payment-dialog__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: rgba(39, 40, 38, 0.55);
+  overflow-y: auto;
+}
+
+.payment-dialog {
+  width: 100%;
+  max-width: 540px;
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blanco);
+  color: var(--color-carbon);
+}
+
+.payment-dialog__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.payment-dialog__resumen {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-marfil);
+}
+
+.payment-dialog__resumen-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.payment-dialog__resumen-fila dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.payment-dialog__resumen-fila dd {
+  margin: 0;
+}
+
+.payment-dialog__nota {
+  margin: 0;
+  font-size: 14px;
+}
+
+.payment-dialog__alerta-cierre {
+  padding: 12px 14px;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-marfil);
+  color: var(--color-carbon);
+  font-size: 14px;
+}
+
+.payment-dialog__form {
+  display: grid;
+  gap: 16px;
+}
+
+.payment-dialog__campo {
+  display: grid;
+  gap: 6px;
+}
+
+.payment-dialog__campo label {
+  font-weight: 600;
+}
+
+.payment-dialog__campo input,
+.payment-dialog__campo textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-piedra);
+  border-radius: var(--radius-sm);
+  color: var(--color-carbon);
+  background-color: var(--color-blanco);
+  font: inherit;
+}
+
+.payment-dialog__campo textarea {
+  resize: vertical;
+}
+
+.payment-dialog__campo [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.payment-dialog__campo :disabled {
+  background-color: var(--color-marfil);
+  cursor: not-allowed;
+}
+
+.payment-dialog__ayuda {
+  margin: 0;
+  font-size: 13px;
+}
+
+.payment-dialog__error {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.payment-dialog__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

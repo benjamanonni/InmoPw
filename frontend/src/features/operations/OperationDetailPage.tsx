@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ApiError, isAbortError } from '../../services/httpErrors';
-import InstallmentTable from '../../components/InstallmentTable';
+import AdminInstallmentsPanel from '../payments/AdminInstallmentsPanel';
 import {
   ETIQUETA_TIPO_OPERACION,
   formatearFechaComercial,
@@ -57,6 +57,7 @@ function OperationDetail({ id }: { id: number }) {
 
   const [aviso, setAviso] = useState(() => leerAvisoDeEstado(location.state));
   const [avisoRecargaFallida, setAvisoRecargaFallida] = useState('');
+  const [recargandoDetalle, setRecargandoDetalle] = useState(false);
 
   const [confirmandoCierre, setConfirmandoCierre] = useState(false);
   const [cerrando, setCerrando] = useState(false);
@@ -64,11 +65,13 @@ function OperationDetail({ id }: { id: number }) {
 
   const montadoRef = useRef(true);
   const cerrandoRef = useRef(false);
+  const refetchControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     montadoRef.current = true;
     return () => {
       montadoRef.current = false;
+      refetchControllerRef.current?.abort();
     };
   }, []);
 
@@ -106,6 +109,44 @@ function OperationDetail({ id }: { id: number }) {
     cargarDetalle();
     return () => controller.abort();
   }, [id, intentoCarga]);
+
+  async function recargarDetalleActual() {
+    refetchControllerRef.current?.abort();
+    const controller = new AbortController();
+    refetchControllerRef.current = controller;
+    setRecargandoDetalle(true);
+
+    try {
+      const detalleActualizado = await operationService.getById(id, controller.signal);
+      if (!controller.signal.aborted && montadoRef.current) {
+        setOperacion(detalleActualizado);
+        setAvisoRecargaFallida('');
+      }
+    } catch (refetchError) {
+      if (!isAbortError(refetchError) && !controller.signal.aborted && montadoRef.current) {
+        setAvisoRecargaFallida(
+          `${mensajeDeError(
+            refetchError,
+            'El cambio se guardó en el servidor, pero no se pudo actualizar el detalle.'
+          )} Podés reconsultar el detalle sin volver a enviar la acción.`
+        );
+      }
+    } finally {
+      if (refetchControllerRef.current === controller) {
+        refetchControllerRef.current = null;
+        if (montadoRef.current) {
+          setRecargandoDetalle(false);
+        }
+      }
+    }
+  }
+
+  async function handlePaymentMutated(mensajeExito: string) {
+    setErrorCierre('');
+    setAviso(mensajeExito);
+    setAvisoRecargaFallida('');
+    await recargarDetalleActual();
+  }
 
   async function handleConfirmarCierre() {
     if (!operacion || cerrandoRef.current) {
@@ -231,9 +272,10 @@ function OperationDetail({ id }: { id: number }) {
                 <button
                   type="button"
                   className="operations__boton-secundario"
-                  onClick={() => setIntentoCarga((actual) => actual + 1)}
+                  disabled={recargandoDetalle}
+                  onClick={() => void recargarDetalleActual()}
                 >
-                  Recargar detalle
+                  {recargandoDetalle ? 'Reconsultando...' : 'Reconsultar detalle'}
                 </button>
               </div>
             )}
@@ -315,7 +357,11 @@ function OperationDetail({ id }: { id: number }) {
 
             <section className="operations__seccion" aria-labelledby="installments-title">
               <h2 id="installments-title">Plan de cuotas</h2>
-              <InstallmentTable cuotas={operacion.cuotas} />
+              <AdminInstallmentsPanel
+                operacion={operacion}
+                onPaymentMutated={handlePaymentMutated}
+                recargando={recargandoDetalle}
+              />
             </section>
 
             {esAlquilerAbierto && (
