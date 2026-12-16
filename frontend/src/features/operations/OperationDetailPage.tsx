@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ApiError, isAbortError } from '../../services/httpErrors';
-import InstallmentTable from './InstallmentTable';
+import InstallmentTable from '../../components/InstallmentTable';
 import {
   ETIQUETA_TIPO_OPERACION,
   formatearFechaComercial,

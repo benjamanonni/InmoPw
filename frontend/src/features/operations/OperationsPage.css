@@ -246,26 +246,22 @@
   background-color: var(--color-blanco);
 }
 
-/* Tablas responsive (móvil: tarjetas con data-label; escritorio >= 1024px: tabla) */
-.operation-table,
-.installment-table {
+/* Tabla responsive de operaciones (móvil: tarjetas con data-label; escritorio >= 1024px: tabla) */
+.operation-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.operation-table thead,
-.installment-table thead {
+.operation-table thead {
   display: none;
 }
 
-.operation-table tbody,
-.installment-table tbody {
+.operation-table tbody {
   display: grid;
   gap: 16px;
 }
 
-.operation-table tr,
-.installment-table tr {
+.operation-table tr {
   display: grid;
   gap: 8px;
   padding: 16px;
@@ -278,8 +274,7 @@
   background-color: var(--color-marfil);
 }
 
-.operation-table td,
-.installment-table td {
+.operation-table td {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -287,8 +282,7 @@
   min-width: 0;
 }
 
-.operation-table td[data-label]::before,
-.installment-table td[data-label]::before {
+.operation-table td[data-label]::before {
   content: attr(data-label);
   flex-shrink: 0;
   font-weight: 600;
@@ -319,8 +313,7 @@
   gap: 6px;
 }
 
-.operation-table .operation-table__accion,
-.installment-table .installment-table__acciones {
+.operation-table .operation-table__accion {
   justify-content: flex-end;
 }
 
@@ -497,18 +490,15 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .operation-table thead,
-  .installment-table thead {
+  .operation-table thead {
     display: table-header-group;
   }
 
-  .operation-table tbody,
-  .installment-table tbody {
+  .operation-table tbody {
     display: table-row-group;
   }
 
-  .operation-table tr,
-  .installment-table tr {
+  .operation-table tr {
     display: table-row;
     padding: 0;
     border: 0;
@@ -516,23 +506,20 @@
     border-radius: 0;
   }
 
-  .operation-table th,
-  .installment-table th {
+  .operation-table th {
     padding: 10px 12px;
     font-size: 14px;
     text-align: left;
     border-bottom: 2px solid var(--color-piedra);
   }
 
-  .operation-table td,
-  .installment-table td {
+  .operation-table td {
     display: table-cell;
     padding: 10px 12px;
     vertical-align: middle;
   }
 
-  .operation-table td[data-label]::before,
-  .installment-table td[data-label]::before {
+  .operation-table td[data-label]::before {
     content: none;
   }
 
@@ -544,8 +531,7 @@
     justify-content: flex-start;
   }
 
-  .operation-table .operation-table__accion,
-  .installment-table .installment-table__acciones {
+  .operation-table .operation-table__accion {
     text-align: right;
   }
 }

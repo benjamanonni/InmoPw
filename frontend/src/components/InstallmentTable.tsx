@@ -3,10 +3,18 @@ import {
   ETIQUETA_ESTADO_CUOTA,
   formatearFechaComercial,
   formatearImporte,
-} from './operationFormat';
-import type { Installment } from './types';
+} from '../utils/commercialFormat';
+import './InstallmentTable.css';
 
-export interface InstallmentTableProps<T extends Installment> {
+export interface InstallmentRowData {
+  id: number;
+  numeroCuota: number;
+  fechaVencimiento: string;
+  importe: number;
+  estado: 'PAGADA' | 'VENCIDA' | 'PENDIENTE';
+}
+
+export interface InstallmentTableProps<T extends InstallmentRowData> {
   cuotas: readonly T[];
   caption?: string;
   columnaExtraTitulo?: string;
@@ -14,7 +22,7 @@ export interface InstallmentTableProps<T extends Installment> {
   renderAcciones?: (cuota: T) => ReactNode;
 }
 
-export default function InstallmentTable<T extends Installment>({
+export default function InstallmentTable<T extends InstallmentRowData>({
   cuotas,
   caption = 'Plan de cuotas de la operación',
   columnaExtraTitulo,
@@ -26,7 +34,7 @@ export default function InstallmentTable<T extends Installment>({
 
   if (cuotas.length === 0) {
     return (
-      <div className="operations__vacio">
+      <div className="installment-table__vacio">
         <p>No hay cuotas registradas para esta operación.</p>
       </div>
     );
@@ -53,7 +61,7 @@ export default function InstallmentTable<T extends Installment>({
             <td data-label="Importe">{formatearImporte(cuota.importe)}</td>
             <td data-label="Estado">
               <span
-                className={`operations__badge operations__badge--cuota-${cuota.estado.toLowerCase()}`}
+                className={`installment-table__badge installment-table__badge--${cuota.estado.toLowerCase()}`}
               >
                 {ETIQUETA_ESTADO_CUOTA[cuota.estado]}
               </span>
